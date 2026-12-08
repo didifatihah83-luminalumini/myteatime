@@ -1244,6 +1244,27 @@ a.gl:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(139,92,246,.3)
 html.nzfs,html.nzfs body{overflow:hidden}
 html.nzfs .nav,html.nzfs .petals{display:none}
 @media (prefers-reduced-motion:reduce){.cloud,.bird,#critters *{animation:none!important}}
+
+/* quiz marks */
+.qzplay{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+@media(max-width:900px){.qzplay{grid-template-columns:minmax(0,1fr)}}
+.qzwho{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;width:100%;padding:10px 12px;margin-bottom:12px;border-radius:16px;background:#f3eefe;border:1px dashed #d8c7fb}
+.qzwho.set{background:linear-gradient(90deg,#fdf2ff,#efe7ff);border-style:solid}
+.qzwl{font-weight:800;color:#6d28d9;font-size:14px}
+.qzwho select{min-height:40px;border-radius:12px;padding:0 10px;font-weight:700;max-width:220px}
+.qzname{display:inline-flex;align-items:center;gap:8px;font-family:Fraunces,serif;font-size:22px;font-weight:600;color:#1d1730;background:#fff;border-radius:999px;padding:4px 14px;box-shadow:0 4px 14px rgba(139,92,246,.2)}
+.qzname em{font-style:normal;font-family:inherit;font-size:12px;font-weight:800;color:#7c3aed;background:#efe7ff;border-radius:99px;padding:2px 8px}
+.qzname.pop{animation:qzOk .5s ease}
+.qzlb{margin-top:16px}
+.qzlb ol{list-style:none;margin:6px 0 12px;padding:0;display:flex;flex-direction:column;gap:6px}
+.qzlb li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:#f7f4fd;font-weight:700}
+.qzlb li b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qzr{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;background:#e9e2f7;color:#6a6283}
+.qzlb li.p0 .qzr{background:#fbbf24;color:#fff}.qzlb li.p1 .qzr{background:#cbd5e1;color:#fff}.qzlb li.p2 .qzr{background:#d97706;color:#fff}
+.qzlb li.p0{background:linear-gradient(90deg,#fff7d6,#fff)}
+.qzm{font-family:Fraunces,serif;font-size:20px;color:#7c3aed}
+.qzstk{display:flex;gap:8px;align-items:center;font-weight:700;font-size:13px;margin:8px 0;color:#4a4060}
+.qzstk input{width:18px;height:18px;accent-color:#7c3aed}
 /* multiple choice quiz */
 .qztop{display:flex;justify-content:space-between;align-items:center;width:100%;gap:10px}.qztop .hint{margin:0}
 .qzsc{font-weight:800;font-size:13px;color:#6d28d9;background:#efe7fd;border-radius:999px;padding:5px 12px}
@@ -2333,7 +2354,7 @@ A.roll=()=>{
 A.flip=()=>{sfx.whoosh();setTimeout(()=>sfx.coin(),reduce?0:480);const r=Math.random()<.5?'H':'T';const c=$('coin');c.classList.remove('spin');void c.offsetWidth;c.classList.add('spin');setTimeout(()=>{dc.coin=r;c.textContent=r==='H'?'👑':'🦕';$('coinTxt').textContent=r==='H'?'Heads!':'Tails!'},reduce?0:500)};
 
 /* quick quiz (multiple choice) */
-const qz={i:0,show:false,edit:false,pick:-1,score:0,done:{}};
+const qz={i:0,show:false,edit:false,pick:-1,score:0,done:{},who:'',rolling:false};
 const qList=()=>{if(!Array.isArray(X().quiz))X().quiz=[];return X().quiz};
 const LET='ABCD';
 T.quiz=()=>{
@@ -2348,13 +2369,24 @@ T.quiz=()=>{
   else if(!L.length) body='<div class="card emptyB" style="margin-top:16px"><h2>No questions yet</h2><p class="hint">Tap “Edit questions” to add some.</p></div>';
   else{const q=L[qz.i],answered=qz.pick>=0||qz.show;
     const choices=q.o?`<div class="qzch ${answered?'locked':''}">${q.o.map((o,j)=>{const st=answered?(j===q.k?'right':j===qz.pick?'wrong':'dim'):'';return `<button class="qzc c${j} ${st}" data-a="qzPick" data-v="${j}" ${answered?'disabled':''}><span class="qzl">${LET[j]}</span><span class="qzt">${esc(o)}</span></button>`}).join('')}</div>
-      <p class="qzmsg ${qz.pick>=0?(qz.pick===q.k?'ok':'no'):''}">${qz.pick<0?(qz.show?'The right answer is '+LET[q.k]+'.':'Pick an answer'):qz.pick===q.k?'Correct!':'Not quite. The answer is '+LET[q.k]+'.'}</p>`
+      <p class="qzmsg ${qz.pick>=0?(qz.pick===q.k?'ok':'no'):''}">${qz.pick<0?(qz.show?'The right answer is '+LET[q.k]+'.':'Pick an answer'):qz.pick===q.k?(qz.awarded?'Correct! +1 mark for '+esc(qz.awarded):'Correct!'):'Not quite. The answer is '+LET[q.k]+'.'}</p>`
       :`<div class="ans ${qz.show?'on':''}">${qz.show?esc(q.a):'?'}</div>`;
-    body=`<div class="card center stagec" style="margin-top:16px"><div class="qztop"><p class="hint">Question ${qz.i+1} of ${L.length}</p><span class="qzsc">Score ${qz.score} / ${Object.keys(qz.done).length}</span></div><div class="bigq">${esc(q.q)}</div>
+    const c=cls(),K=kids(),M=(c&&c.qz)||{},stk=!!X().qzStk;
+    const top=Object.entries(M).filter(([n,v])=>v>0&&K.includes(n)).sort((a,b)=>b[1]-a[1]).slice(0,8);
+    const whoBar=c?`<div class="qzwho ${qz.who?'set':''}"><span class="qzwl">Who is answering?</span>
+      <select id="qzWho" data-i="qzWho" aria-label="Student answering"><option value="">Nobody (no marks)</option>${K.map(n=>`<option ${n===qz.who?'selected':''}>${esc(n)}</option>`).join('')}</select>
+      <button class="pill" data-a="qzRand" ${answered||!K.length?'disabled':''}>Pick at random</button>
+      ${qz.who?`<span class="qzname" id="qzName">${esc(qz.who)}<em>${M[qz.who]||0} mark${(M[qz.who]||0)===1?'':'s'}</em></span>`:''}</div>`
+      :`<p class="hint qzwho">Choose a class above to give marks to students.</p>`;
+    const board=c?`<div class="card qzlb"><div class="htd-h"><h2>Quiz marks</h2></div>
+      ${top.length?`<ol>${top.map(([n,v],i)=>`<li class="${i<3?'p'+i:''}"><span class="qzr">${i+1}</span><b>${esc(n)}</b><span class="qzm">${v}</span></li>`).join('')}</ol>`:'<p class="hint">No marks yet. Pick who is answering, then let them choose.</p>'}
+      <label class="qzstk"><input type="checkbox" data-i="qzStk" ${stk?'checked':''}> Also give 1 sticker for a correct answer</label>
+      ${top.length?'<button class="pill ghost" data-a="qzClear">Clear quiz marks</button>':''}</div>`:'';
+    body=`<div class="qzplay"><div class="card center stagec" style="margin-top:16px">${whoBar}<div class="qztop"><p class="hint">Question ${qz.i+1} of ${L.length}</p><span class="qzsc">Score ${qz.score} / ${Object.keys(qz.done).length}</span></div><div class="bigq">${esc(q.q)}</div>
     ${choices}
     <div class="btns"><button data-a="qzGo" data-v="-1" ${qz.i===0?'disabled':''}>◀ Back</button><button class="alt" data-a="qzShow">${qz.show?'Hide answer':'Show answer'}</button><button class="go" data-a="qzGo" data-v="1" ${qz.i>=L.length-1?'disabled':''}>Next ▶</button></div>
-    <div class="btns" style="margin-top:14px"><button class="pill ghost" data-a="qzMix">Shuffle questions</button><button class="pill ghost" data-a="qzReset">Restart score</button></div></div>`}
-  TB().innerHTML=head('quiz','Multiple choice. Show a question, let the class pick A, B, C or D.')+tabs+body;
+    <div class="btns" style="margin-top:14px"><button class="pill ghost" data-a="qzMix">Shuffle questions</button><button class="pill ghost" data-a="qzReset">Restart score</button></div></div>${board}</div>`}
+  TB().innerHTML=head('quiz','Multiple choice. Pick who answers, they choose A, B, C or D, and get a mark if right.',true)+tabs+body;renderClassBars();
 };
 A.qzMode=b=>{qz.edit=b.dataset.v==='edit';T.quiz()};
 A.qzAdd=()=>{const q=$('qzQ').value.trim(),raw=[0,1,2,3].map(i=>$('qzO'+i).value.trim()),okI=+((document.querySelector('input[name=qzOk]:checked')||{}).value||0);
@@ -2364,10 +2396,19 @@ A.qzAdd=()=>{const q=$('qzQ').value.trim(),raw=[0,1,2,3].map(i=>$('qzO'+i).value
   if(o.length<2){$('qzErr').textContent='Fill in at least 2 choices.';return}
   qList().push({id:uid(),q,o,k:map[okI],a:raw[okI]});persist('main');sfx.pop();T.quiz();$('qzQ').focus()};
 A.qzDel=b=>{X().quiz=qList().filter(q=>q.id!==b.dataset.v);persist('main');T.quiz()};
-A.qzGo=b=>{qz.i=Math.max(0,Math.min(qList().length-1,qz.i+ +b.dataset.v));qz.show=false;qz.pick=-1;const q=qList()[qz.i];if(q&&qz.done[q.id]!==undefined&&q.o){qz.pick=qz.done[q.id]}T.quiz()};
-A.qzPick=b=>{const q=qList()[qz.i];if(!q||qz.pick>=0)return;qz.pick=+b.dataset.v;if(qz.done[q.id]===undefined){qz.done[q.id]=qz.pick;if(qz.pick===q.k)qz.score++}
+A.qzGo=b=>{qz.i=Math.max(0,Math.min(qList().length-1,qz.i+ +b.dataset.v));qz.show=false;qz.pick=-1;qz.who='';qz.awarded='';const q=qList()[qz.i];if(q&&qz.done[q.id]!==undefined&&q.o){qz.pick=qz.done[q.id]}T.quiz()};
+A.qzPick=b=>{const q=qList()[qz.i];if(!q||qz.pick>=0)return;qz.pick=+b.dataset.v;qz.awarded='';if(qz.done[q.id]===undefined){qz.done[q.id]=qz.pick;if(qz.pick===q.k){qz.score++;
+    const c=cls();if(c&&qz.who&&c.students.includes(qz.who)){c.qz=c.qz||{};c.qz[qz.who]=(c.qz[qz.who]||0)+1;qz.awarded=qz.who;
+      if(X().qzStk)(c.stickers[qz.who]=c.stickers[qz.who]||[]).push({k:'⭐',r:'Quiz: correct answer',t:Date.now(),c:''});
+      persist();try{renderHome()}catch(e){}}}}
   if(qz.pick===q.k){sfx.chime();setTimeout(()=>sfx.cheer(),250)}else{try{sfx.wrong()}catch(e){sfx.down()}}T.quiz()};
 A.qzShow=()=>{qz.show=!qz.show;if(qz.show)sfx.chime();T.quiz()};
+I.qzWho=el=>{qz.who=el.value;T.quiz()};
+I.qzStk=el=>{X().qzStk=el.checked;persist('main')};
+A.qzRand=()=>{const K=kids();if(!K.length||qz.rolling)return;qz.rolling=true;let n=0;const steps=14;
+  const roll=()=>{const nm=K[Math.floor(Math.random()*K.length)];const sel=$('qzWho');if(sel)sel.value=nm;try{sfx.tick()}catch(e){}
+    if(++n<steps)setTimeout(roll,60+n*12);else{qz.rolling=false;qz.who=nm;try{sfx.chime()}catch(e){}T.quiz();const e=$('qzName');if(e)e.classList.add('pop')}};roll()};
+A.qzClear=()=>{const c=cls();if(!c)return;if(!confirm('Clear all quiz marks for '+c.name+'?'))return;c.qz={};persist();T.quiz()};
 A.qzReset=()=>{qz.score=0;qz.done={};qz.pick=-1;qz.show=false;qz.i=0;T.quiz()};
 A.qzMix=()=>{const L=qList();for(let i=L.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[L[i],L[j]]=[L[j],L[i]]}qz.i=0;qz.show=false;qz.pick=-1;qz.score=0;qz.done={};persist('main');T.quiz()};
 
