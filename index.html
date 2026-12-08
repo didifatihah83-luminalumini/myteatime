@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TeaTime Hub</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#6d28d9">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TeaTime">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Pacifico&display=swap" rel="stylesheet">
 <style>
@@ -160,6 +168,7 @@ const check=async e=>{
   if(!hex) hex=sha256(pw.value);
   if(hex===H){
     try{sessionStorage.setItem('tea-open',H);sessionStorage.setItem('tea-key',pw.value)}catch(e){}
+    try{if(window.Notification&&Notification.permission==='default'&&/^https?:/.test(location.protocol)&&!(window.claude&&claude.use))Notification.requestPermission()}catch(e){}
     window.dispatchEvent(new Event('tea-unlocked'));
     document.documentElement.classList.add('open');pw.value='';window.sfx&&sfx.chime();
     window.dispatchEvent(new Event('resize'));
@@ -3158,6 +3167,30 @@ if(!reduce){
 /* ---------- start ---------- */
 renderClassBars();syncInputs();resetWheel();renderBoard();renderAtt();renderHome();route();
 document.fonts&&document.fonts.ready.then(draw);
+
+/* ---------- app install + important-day notifications ---------- */
+(function(){
+  const web=/^https?:/.test(location.protocol)&&!(window.claude&&window.claude.use);
+  if(web&&'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+  function notifyImportant(){
+    try{
+      if(!web||!window.Notification||Notification.permission!=='granted')return;
+      const x=D.x||{},G=x.green||{},R=x.red||{};
+      const t=new Date(),k0=localDate(t),t1=new Date(t);t1.setDate(t.getDate()+1);const k1=localDate(t1);
+      const hits=[[k0,'Today'],[k1,'Tomorrow']].filter(([k])=>G[k]&&!R[k]);if(!hits.length)return;
+      const stamp=k0+'|'+hits.map(h=>h[0]).join(',');let seen='';try{seen=localStorage.getItem('tea-notified')||''}catch(e){}
+      if(seen===stamp)return;try{localStorage.setItem('tea-notified',stamp)}catch(e){}
+      const ev=Array.isArray(x.events)?x.events:[];
+      const lines=hits.map(([k,lab])=>{const e=ev.filter(v=>v.d===k).map(v=>v.n);return lab+(e.length?': '+e.join(', '):' is an important day')});
+      const opts={body:lines.join('\n'),icon:'icon-192.png',badge:'icon-192.png',tag:'tea-important'};
+      if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(r=>r.showNotification('TeaTime Hub · Important day',opts)).catch(()=>{try{new Notification('TeaTime Hub · Important day',opts)}catch(e){}});
+      else new Notification('TeaTime Hub · Important day',opts);
+    }catch(e){}
+  }
+  window.notifyImportant=notifyImportant;window.__localDate=localDate;
+  setTimeout(notifyImportant,4000);setInterval(notifyImportant,30*60*1000);
+  addEventListener('tea-unlocked',()=>setTimeout(notifyImportant,5000));
+})();
 }
 </script>
 </body>
