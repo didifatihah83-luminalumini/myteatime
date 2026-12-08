@@ -373,6 +373,8 @@ pw.addEventListener('keydown',e=>{if(e.key==='Enter')check(e)});
     <a class="card space sp2" href="#teacher"><div class="sptop"><span class="spic"><svg class="lu " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v2" /> <path d="M14 2v2" /> <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" /> <path d="M6 2v2" /></svg></span><span class="go2">Open →</span></div><h2>Tea Space</h2><p>Monthly planner, today’s lessons, to‑do list and quick notes.</p><small id="spTea"></small></a>
     <a class="card space sp1" href="#class"><div class="sptop"><span class="spic"><svg class="lu " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 22v-4a2 2 0 1 0-4 0v4" /> <path d="m18 10 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7.382a1 1 0 0 1 .553-.894L6 10" /> <path d="M18 5v17" /> <path d="m4 6 7.106-3.553a2 2 0 0 1 1.788 0L20 6" /> <path d="M6 5v17" /> <circle cx="12" cy="9" r="2" /></svg></span><span class="go2">Open →</span></div><h2>Class Management</h2><p>Attendance, stickers, team wheel, homework and all your class tools.</p><small id="spCls"></small></a>
   </div>
+  <div class="glance" id="glance"></div>
+  <div class="quickt" id="quickT"></div>
 </section>
 
 <script>
@@ -793,17 +795,17 @@ button:hover:not(:disabled){animation:none;transform:translateY(-2px)}
 </section>
 <section class="view tview" id="v-teacher">
   <div class="thead"><h1>Tea Space</h1><p id="tsDate"></p></div>
-  <div class="tsgrid">
+  <div class="tslay">
     <div class="card" id="tsToday"></div>
     <section class="card htd" id="homeTodo"></section>
-  </div>
-  <div class="card" id="tsWeek" style="margin-top:20px"></div>
-  <div class="tsgrid" style="margin-top:20px">
-    <div class="card"><div class="htd-h"><h2>Quick notes</h2></div><label class="sr" for="memo">Quick notes</label><textarea id="memo" class="memo" placeholder="Ideas, reminders, things to remember…"></textarea></div>
     <div class="card" id="tsCount"></div>
   </div>
-  <h2 class="hubh">More for you</h2>
-  <div class="hubg"><a class="card tile" href="#todo"><span class="tic"><svg class="lu " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /> <path d="M13 6h8" /> <path d="M13 12h8" /> <path d="M13 18h8" /></svg></span><span><b>Full to-do list</b><small>Due dates, types, important</small></span></a><a class="card tile" href="#timetable"><span class="tic"><svg class="lu " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /></svg></span><span><b>Timetable</b><small>Your weekly lessons</small></span></a><a class="card tile" href="#countdown"><span class="tic"><svg class="lu " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22h14" /> <path d="M5 2h14" /> <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /> <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /></svg></span><span><b>Countdown</b><small>Exams, holidays, events</small></span></a></div>
+  <div class="card" id="tsWeek" style="margin-top:20px"></div>
+  <div class="tslay2">
+    <div class="card"><div class="htd-h"><h2>Quick notes</h2></div><label class="sr" for="memo">Quick notes</label><textarea id="memo" class="memo" placeholder="Ideas, reminders, things to remember…"></textarea></div>
+    <div class="tsmore"><h2 class="hubh">More for you</h2>
+  <div class="hubg"><a class="card tile" href="#todo"><span class="tic"><svg class="lu " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /> <path d="M13 6h8" /> <path d="M13 12h8" /> <path d="M13 18h8" /></svg></span><span><b>Full to-do list</b><small>Due dates, types, important</small></span></a><a class="card tile" href="#timetable"><span class="tic"><svg class="lu " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /></svg></span><span><b>Timetable</b><small>Your weekly lessons</small></span></a><a class="card tile" href="#countdown"><span class="tic"><svg class="lu " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22h14" /> <path d="M5 2h14" /> <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /> <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /></svg></span><span><b>Countdown</b><small>Exams, holidays, events</small></span></a></div></div></div>
+
 </section>
 <section class="view tview" id="v-tools"><div class="thead"><h1>🧰 Tools</h1><p>Everything else for your class, in one place.</p></div><div id="toolsHub"></div></section>
 <section class="view tview" id="v-tool"><div id="toolBody"></div></section>
@@ -1058,6 +1060,50 @@ textarea{border-style:solid!important}
 @media (prefers-reduced-motion:reduce){.treecard .tf,.treecard.loud .treesvg{animation:none}}
 
 
+
+/* ===== wider, fuller pages ===== */
+.home,.tview,.board{max-width:1640px!important;padding-left:clamp(16px,2.5vw,40px)!important;padding-right:clamp(16px,2.5vw,40px)!important}
+.tslay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.tslay>.card{margin:0}
+.tslay2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;margin-top:20px;align-items:start}
+.tsmore .hubh{margin-top:0!important}
+.tsmore .hubg{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+@media(max-width:1100px){.tslay{grid-template-columns:repeat(2,minmax(0,1fr))}.tslay>#tsCount{grid-column:1/-1}}
+@media(max-width:760px){.tslay,.tslay2{grid-template-columns:minmax(0,1fr)}}
+.home .hero{min-height:300px}
+.home .teacup{max-width:460px}
+.spaces{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media(max-width:700px){.spaces{grid-template-columns:minmax(0,1fr)!important}}
+.glance{display:grid;grid-template-columns:1fr 1.2fr 1.2fr 1.2fr;gap:20px;margin-top:22px}
+@media(max-width:1100px){.glance{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.glance{grid-template-columns:minmax(0,1fr)}.gl{min-height:0}}
+.gl{display:flex;flex-direction:column;gap:8px;padding:18px 20px!important;text-decoration:none;color:inherit;transition:transform .2s cubic-bezier(.3,1.6,.5,1),box-shadow .2s;min-height:170px;position:relative;overflow:hidden}
+a.gl:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(139,92,246,.3)!important}
+.glk{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#a855f7}
+.gl ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.gl li{display:flex;align-items:baseline;gap:8px;font-weight:700;font-size:14px;color:#2e1a47;overflow:hidden}
+.gl li b{color:#7c3aed;font-variant-numeric:tabular-nums;flex:none}
+.gl li small{margin-left:auto;color:#8a80a3;font-size:11px;flex:none}
+.gl li.past{opacity:.45}.gl li.now{color:#be185d}.gl li em{font-style:normal;font-size:10px;font-weight:800;background:#fbcfe8;color:#9d174d;border-radius:99px;padding:2px 7px}
+.gdot{flex:none;width:9px;height:9px;border-radius:50%;border:2px solid #c084fc;align-self:center}
+.gn{min-width:58px}
+.card.gclock{background:linear-gradient(140deg,#7c3aed,#c026d3 60%,#f472b6)!important;border:0!important;color:#fff}
+.gclock .glk{color:#fde7ff}
+.gclock b{font-family:Fraunces,serif;font-size:clamp(40px,4vw,58px);font-weight:500;line-height:1;color:#fff}
+.gclock .gld{font-weight:700;color:#fbe7ff}
+.glsp{align-self:flex-start;background:#fde68a;color:#7a5a06;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:800}
+.gclock i{position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+.gclock .gb1{width:140px;height:140px;right:-40px;top:-50px;animation:cff 7s ease-in-out infinite}.gclock .gb2{width:80px;height:80px;right:30px;bottom:-30px;animation:cff 5s ease-in-out infinite reverse}
+.quickt{margin-top:8px}
+.qth{color:#f5f3ff!important}
+.qtg{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
+@media(max-width:1200px){.qtg{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.qtg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qtile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px;border-radius:20px;text-decoration:none;font-weight:800;font-size:13px;text-align:center;color:#1d1730;background:linear-gradient(160deg,color-mix(in srgb,var(--tc) 22%,#fff),#fff 75%);box-shadow:0 8px 22px rgba(0,0,0,.25);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.qtile .tic{width:46px;height:46px;border-radius:14px;background:var(--tc)!important;color:#fff!important;display:grid;place-items:center}
+.qtile .tic .lu{width:22px;height:22px}
+.qtile:hover{transform:translateY(-5px) rotate(-2deg)}
+.qtile:hover .tic{animation:wig .5s ease-in-out}
 /* ===== cheerful class management ===== */
 .cheer .thead,.cheer .bhead>div:first-child,.cheer .pagehead{position:relative;padding-top:38px}
 .cheer .thead::before,.cheer .bhead>div:first-child::before,.cheer .pagehead::before{content:"";position:absolute;left:-10px;right:-10px;top:0;height:30px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22120%22%20height%3D%2230%22%20viewBox%3D%220%200%20120%2030%22%3E%3Cpath%20d%3D%22M0%206Q60%2014%20120%206%22%20fill%3D%22none%22%20stroke%3D%22%23e9d5ff%22%20stroke-width%3D%221.4%22/%3E%3Cpath%20d%3D%22M10%207l8%200-4%2013z%22%20fill%3D%22%23f9a8d4%22/%3E%3Cpath%20d%3D%22M30%209l8%200-4%2013z%22%20fill%3D%22%23c4b5fd%22/%3E%3Cpath%20d%3D%22M50%207l8%200-4%2013z%22%20fill%3D%22%23fcd34d%22/%3E%3Cpath%20d%3D%22M70%209l8%200-4%2013z%22%20fill%3D%22%2386efac%22/%3E%3Cpath%20d%3D%22M90%207l8%200-4%2013z%22%20fill%3D%22%2393c5fd%22/%3E%3Cpath%20d%3D%22M110%209l8%200-4%2013z%22%20fill%3D%22%23fdba74%22/%3E%3C/svg%3E") repeat-x 0 0/120px 30px;transform-origin:50% 0;animation:bunt 3.2s ease-in-out infinite alternate;pointer-events:none}
@@ -1691,7 +1737,24 @@ $('delClass').onclick=()=>{
 };
 
 /* ---------- home ---------- */
+function renderGlance(){
+  const g=$('glance');if(!g)return;
+  const now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  const tt=X().tt||{},ls=(tt[now.getDay()]||[]).slice().sort((a,b)=>a.s.localeCompare(b.s));
+  const td=todos().filter(t=>!t.done).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9')).slice(0,4);
+  const ev=(X().events||[]).filter(e=>daysTo(e.d)>=0).sort((a,b)=>a.d.localeCompare(b.d)).slice(0,4);
+  const sp=(typeof specialOf==='function'?specialOf(localDate()):[]);
+  g.innerHTML=`
+  <div class="card gl gclock"><span class="glk">Now</span><b id="glTime">${now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</b><span class="gld">${esc(now.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}))}</span>${sp.map(n=>`<span class="glsp">${esc(n)}</span>`).join('')}<i class="gb1"></i><i class="gb2"></i></div>
+  <a class="card gl" href="#teacher"><span class="glk">Today’s lessons</span>${ls.length?`<ul>${ls.slice(0,4).map(x=>{const st=x.e<=hm?'past':x.s<=hm?'now':'';return `<li class="${st}"><b>${esc(x.s)}</b>${esc(x.w)}${st==='now'?'<em>Now</em>':''}</li>`}).join('')}</ul>`:'<p class="hint">No lessons today.</p>'}</a>
+  <a class="card gl" href="#todo"><span class="glk">To-do</span>${td.length?`<ul>${td.map(t=>`<li><i class="gdot"></i>${esc(t.t)}${t.due?`<small>${esc(niceDate(t.due))}</small>`:''}</li>`).join('')}</ul>`:'<p class="hint">All clear. Nothing to do.</p>'}</a>
+  <a class="card gl" href="#countdown"><span class="glk">Coming up</span>${ev.length?`<ul>${ev.map(e=>{const n=daysTo(e.d);return `<li><b class="gn">${n===0?'Today':n===1?'1 day':n+' days'}</b>${esc(e.n)}</li>`}).join('')}</ul>`:'<p class="hint">No dates yet.</p>'}</a>`;
+  const Q=[['att','Attendance'],['board','Sticker Board'],['wheel','Team Wheel'],['picker','Name Picker'],['noise','Noise Meter'],['quiz','Quick Quiz'],['homework','Homework'],['mood','Mood Check-in']];
+  $('quickT').innerHTML=`<h2 class="hubh qth">Quick open</h2><div class="qtg">${Q.map(([id,t])=>`<a class="qtile" href="#${id}" style="--tc:${(typeof TCOL!=='undefined'&&TCOL[id])||'#8b5cf6'}"><span class="tic">${ico(TICON[id])}</span>${esc(t)}</a>`).join('')}</div>`;
+}
+setInterval(()=>{const e=document.getElementById('glTime');if(e)e.textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})},10000);
 function renderHome(){
+  try{renderGlance()}catch(e){console.warn(e)}
   try{renderToday()}catch(e){}
   try{renderHomeTodo()}catch(e){}
   try{renderTeacher()}catch(e){}
