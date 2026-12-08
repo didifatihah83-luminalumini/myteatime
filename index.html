@@ -1139,6 +1139,29 @@ textarea{border-style:solid!important}
 .meadow{position:absolute;left:0;right:0;bottom:0;height:15%;z-index:1;background:radial-gradient(120% 140% at 20% 100%,#7cc95a 0 55%,transparent 56%),radial-gradient(120% 160% at 85% 100%,#6dbb4c 0 55%,transparent 56%),linear-gradient(180deg,#9bd877,#5fae45);border-radius:50% 50% 0 0/30% 30% 0 0;transition:filter .8s}
 .treecard.loud .meadow{filter:saturate(.4) brightness(.75)}
 #toolBody.fsmode .meadow{height:12%}
+
+/* timer inside noise meter */
+.nztimer{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between;padding:12px 16px;border-radius:20px;background:linear-gradient(120deg,#e9fbf2,#eef3ff);border:1px solid #cfeedd}
+.nztclock{display:flex;align-items:center;gap:12px;min-width:220px}
+.nzticon{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#10b981;color:#fff;box-shadow:0 6px 16px rgba(16,185,129,.35)}.nzticon .lu{width:24px;height:24px}
+.nztimer.run .nzticon{animation:hicb 1s ease-in-out infinite}
+#nzTime{font-family:Fraunces,serif;font-size:clamp(34px,5vw,52px);font-weight:600;color:#065f46;font-variant-numeric:tabular-nums;line-height:1;min-width:4.2ch}
+.nztbar{width:120px;height:8px;border-radius:99px;background:#d6efe3;overflow:hidden}.nztbar i{display:block;height:100%;background:linear-gradient(90deg,#34d399,#10b981);transition:width .25s linear}
+.nztset{display:flex;flex-wrap:wrap;gap:6px}
+.tpre{min-height:34px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:800;background:#fff;border:1px solid #cfeedd;color:#065f46}
+.tpre.on{background:#10b981;color:#fff;border-color:#10b981}
+.tpre:disabled{opacity:.45}
+.nztgo{display:flex;gap:8px}
+.nztgo .go{background:linear-gradient(135deg,#10b981,#34d399)!important}
+.nztimer.last{background:linear-gradient(120deg,#fff1e6,#ffe4ec);border-color:#fdba74;animation:tlast 1s ease-in-out infinite}
+.nztimer.last #nzTime{color:#c2410c}
+@keyframes tlast{50%{transform:scale(1.015)}}
+.nztimer.over{background:linear-gradient(120deg,#fef3c7,#fde68a);border-color:#f59e0b}
+.nztimer.over #nzTime{color:#b45309;animation:tover .6s ease-in-out 4}
+@keyframes tover{50%{transform:scale(1.2)}}
+#toolBody.fsmode #nzTime{font-size:64px}
+#nzMsg{font-weight:800;color:#6d28d9}
+@media(max-width:600px){.nztimer{justify-content:center}.nztclock{justify-content:center}}
 /* critters */
 #critters .hop{animation:hop 1.6s ease-in-out infinite}
 @keyframes hop{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-16px)}}
@@ -2122,7 +2145,7 @@ const X=()=>{if(!D.x||typeof D.x!=='object')D.x={};return D.x};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const TB=()=>$('toolBody');
 const TOOLMETA=[
-  ['In class',[['picker','🎯','Name Picker','Pick a random student'],['timer','⏱️','Timer','Countdown for activities'],['quiz','❓','Quick Quiz','Show questions on screen'],['noise','🔊','Noise Meter','Is the class too loud?'],['mood','😊','Mood Check-in','How is everyone today?']]],
+  ['In class',[['picker','🎯','Name Picker','Pick a random student'],['quiz','❓','Quick Quiz','Show questions on screen'],['noise','🔊','Noise Meter','Is the class too loud?'],['mood','😊','Mood Check-in','How is everyone today?']]],
   ['Rewards',[['shop','🎁','Sticker Shop','Trade stickers for prizes'],['star','🏆','Star of the Week','Top student and a certificate'],['points','⭐','Team Points','Points for the wheel teams']]],
   ['Records',[['notes','📝','Student Notes','Notes and birthdays'],['homework','📚','Homework','Who handed it in'],['report','📄','Student Report','One page per student'],['progress','📈','Class Progress','Weekly charts']]],
   ['Planning',[['timetable','🗓️','Timetable','Your weekly classes'],['countdown','⏳','Countdown','Days until exams or holidays'],['todo','✅','To-do','Your task list']]]
@@ -2299,6 +2322,11 @@ T.noise=()=>{
     <div class="treetop"><div><div class="nzword" id="nzWord">${nz.stream||nz.demo?'Listening…':'Press Start to listen'}</div><div class="hint" id="nzCount">${on} of ${nz.fl.length} flowers on the tree</div></div>
       <div class="btns"><button class="go" data-a="nzGo">${nz.stream?'Stop':'Start listening'}</button><button data-a="nzReset">Bloom again</button><button class="pill" data-a="nzFs" id="nzFsB">${document.getElementById('toolBody')&&$('toolBody').classList.contains('fsmode')?'Exit full screen':'Full screen'}</button></div></div>
     <div class="rules" id="nzRules">${nzRulesHTML(on)}</div>
+    <div class="nztimer ${nz.tm.run?'run':''} ${nz.tm.left<=0?'over':''}" id="nzTm">
+      <div class="nztclock"><span class="nzticon" aria-hidden="true">${ico('timer')}</span><b id="nzTime">${nzFmt(nz.tm.left)}</b><div class="nztbar"><i id="nzTbar" style="width:${nz.tm.sec?Math.max(0,nz.tm.left/nz.tm.sec*100):0}%"></i></div></div>
+      <div class="nztset">${[1,2,3,5,10,15,20,30].map(m=>`<button class="tpre ${nz.tm.sec===m*60?'on':''}" data-a="nzTset" data-v="${m}" ${nz.tm.run?'disabled':''}>${m} min</button>`).join('')}</div>
+      <div class="nztgo"><button class="go" data-a="nzTgo">${nz.tm.run?'Pause':nz.tm.left<nz.tm.sec&&nz.tm.left>0?'Resume':'Start timer'}</button><button data-a="nzTreset">Reset</button></div>
+    </div>
     <div class="scene" id="nzScene"><i class="sun"></i><i class="meadow"></i><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i><i class="cloud c4"></i><i class="cloud c5"></i><i class="cloud c6"></i><svg class="bird b1" viewBox="-14 -8 28 16" aria-hidden="true"><g class="wing"><path d="M0 0C-4-6-9-6-13-2C-9-3-5-2 0 2Z"/><path d="M0 0C4-6 9-6 13-2C9-3 5-2 0 2Z"/></g><circle r="1.6"/></svg><svg class="bird b2" viewBox="-14 -8 28 16" aria-hidden="true"><g class="wing"><path d="M0 0C-4-6-9-6-13-2C-9-3-5-2 0 2Z"/><path d="M0 0C4-6 9-6 13-2C9-3 5-2 0 2Z"/></g><circle r="1.6"/></svg><svg class="bird b3" viewBox="-14 -8 28 16" aria-hidden="true"><g class="wing"><path d="M0 0C-4-6-9-6-13-2C-9-3-5-2 0 2Z"/><path d="M0 0C4-6 9-6 13-2C9-3 5-2 0 2Z"/></g><circle r="1.6"/></svg><svg class="bird b4" viewBox="-14 -8 28 16" aria-hidden="true"><g class="wing"><path d="M0 0C-4-6-9-6-13-2C-9-3-5-2 0 2Z"/><path d="M0 0C4-6 9-6 13-2C9-3 5-2 0 2Z"/></g><circle r="1.6"/></svg><svg class="bird b5" viewBox="-14 -8 28 16" aria-hidden="true"><g class="wing"><path d="M0 0C-4-6-9-6-13-2C-9-3-5-2 0 2Z"/><path d="M0 0C4-6 9-6 13-2C9-3 5-2 0 2Z"/></g><circle r="1.6"/></svg><svg class="bird b6" viewBox="-14 -8 28 16" aria-hidden="true"><g class="wing"><path d="M0 0C-4-6-9-6-13-2C-9-3-5-2 0 2Z"/><path d="M0 0C4-6 9-6 13-2C9-3 5-2 0 2Z"/></g><circle r="1.6"/></svg><svg class="bird b7" viewBox="-14 -8 28 16" aria-hidden="true"><g class="wing"><path d="M0 0C-4-6-9-6-13-2C-9-3-5-2 0 2Z"/><path d="M0 0C4-6 9-6 13-2C9-3 5-2 0 2Z"/></g><circle r="1.6"/></svg>
     <svg class="treesvg" id="treeSvg" viewBox="-20 -50 640 520" aria-label="A tree with ${on} flowers">
       <defs>
@@ -2394,6 +2422,24 @@ function nzTick(){
   const bx=$('nzBox');if(bx)bx.classList.toggle('loud',loud);
   if(!nz.stream&&nz.demo<=0){clearInterval(nz.iv);nz.iv=0;if(w)w.textContent='Press Start to listen';if(bx)bx.classList.remove('loud');if(b)b.style.width='0%'}
 }
+nz.tm={sec:300,left:300,run:false,end:0,iv:0};
+const nzFmt=t=>{t=Math.max(0,Math.ceil(t));return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
+function nzTdraw(){const e=$('nzTime');if(e)e.textContent=nzFmt(nz.tm.left);const b=$('nzTbar');if(b)b.style.width=(nz.tm.sec?Math.max(0,nz.tm.left/nz.tm.sec*100):0)+'%';const w=$('nzTm');if(w){w.classList.toggle('run',nz.tm.run);w.classList.toggle('last',nz.tm.run&&nz.tm.left<=10)}}
+function nzTloop(){if(!nz.tm.run)return;nz.tm.left=(nz.tm.end-Date.now())/1000;
+  if(nz.tm.left<=10&&nz.tm.left>0&&Math.ceil(nz.tm.left)!==nz.tm.lastBeep){nz.tm.lastBeep=Math.ceil(nz.tm.left);try{sfx.tick()}catch(e){}}
+  if(nz.tm.left<=0){nz.tm.left=0;nz.tm.run=false;clearInterval(nz.tm.iv);nz.tm.iv=0;
+    if(nz.stream)nzStop();if(nz.iv&&!nz.demo){clearInterval(nz.iv);nz.iv=0}
+    const on=nz.fl.filter(f=>f.on).length,t=nzTier(on),R={win:'Everyone gets a sticker!',safe:'No sticker this time.',lose:'Everyone loses 1 sticker.',punish:'Lose 1 sticker and get a punishment.'}[t];
+    nz.msg=`Time is up! ${on} flowers left. ${R} Press “Finish and apply to class” to give the result.`;
+    try{sfx.tune()}catch(e){}T.noise();const w=$('nzTm');if(w)w.classList.add('over');return}
+  nzTdraw()}
+A.nzTset=b=>{const m=+b.dataset.v;nz.tm.sec=m*60;nz.tm.left=m*60;sfx.tick();T.noise()};
+A.nzTgo=async()=>{
+  if(nz.tm.run){nz.tm.run=false;nz.tm.left=(nz.tm.end-Date.now())/1000;clearInterval(nz.tm.iv);nz.tm.iv=0;T.noise();return}
+  if(nz.tm.left<=0)nz.tm.left=nz.tm.sec;
+  nz.tm.run=true;nz.tm.end=Date.now()+nz.tm.left*1000;nz.tm.iv=setInterval(nzTloop,200);nz.msg='';try{sfx.up()}catch(e){}
+  if(!nz.stream&&!(nz.demo>0)){await A.nzGo()}else T.noise()};
+A.nzTreset=()=>{nz.tm.run=false;clearInterval(nz.tm.iv);nz.tm.iv=0;nz.tm.left=nz.tm.sec;T.noise()};
 function nzStop(){if(nz.raf)cancelAnimationFrame(nz.raf);nz.raf=0;if(nz.stream)nz.stream.getTracks().forEach(t=>t.stop());nz.stream=null;try{nz.ctx&&nz.ctx.close()}catch(e){}nz.ctx=null;nz.lvl=0}
 A.nzApply=b=>{
   const c=cls(),on=nz.fl.filter(f=>f.on).length,t=nzTier(on);
@@ -2763,7 +2809,7 @@ if(false)(e=>{
 const TOOLHOME={todo:'teacher',timetable:'teacher',countdown:'teacher'};
 const CLASSGROUPS=[
   ['Every day',[['att','📋','Attendance','Mark who came today'],['board','🌟','Sticker Board','Give stickers for good work'],['homework','📚','Homework','Who handed it in']]],
-  ['Fun in class',[['wheel','🎡','Team Wheel','Spin to make teams'],['picker','🎯','Name Picker','Pick a random student'],['timer','⏱️','Timer','Countdown for activities'],['quiz','❓','Quick Quiz','Questions on screen'],['noise','🔊','Noise Meter','The flower tree'],['mood','😊','Mood Check-in','How is everyone?']]],
+  ['Fun in class',[['wheel','🎡','Team Wheel','Spin to make teams'],['picker','🎯','Name Picker','Pick a random student'],['quiz','❓','Quick Quiz','Questions on screen'],['noise','🔊','Noise Meter','The flower tree'],['mood','😊','Mood Check-in','How is everyone?']]],
   ['Rewards',[['shop','🎁','Sticker Shop','Trade stickers for prizes'],['star','🏆','Star of the Week','Certificates'],['points','⭐','Team Points','Points for teams']]],
   ['Records',[['notes','📝','Student Notes','Notes and birthdays'],['report','📄','Student Report','One page per student'],['progress','📈','Class Progress','Weekly charts']]]
 ];
