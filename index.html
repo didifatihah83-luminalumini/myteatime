@@ -1448,6 +1448,18 @@ html.nzfs .nav,html.nzfs .petals{display:none}
 #tsWeek .htd-h{flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px;margin-bottom:10px}
 #tsWeek .htd-h h2.plt{justify-content:center;font-size:34px}
 #tsWeek .wknav{justify-content:center}
+/* red days */
+#tsWeek .cday.red{background:linear-gradient(160deg,#fecaca,#fca5a5)!important;border-color:#ef4444!important}
+#tsWeek .cday.red .cn{color:#b91c1c!important;font-weight:800}
+#tsWeek .cday.red.tod{box-shadow:0 0 0 3px rgba(239,68,68,.35),0 0 24px rgba(239,68,68,.4)!important}
+#tsWeek .cday.red.tod .cn{background:#dc2626!important;color:#fff!important}
+#tsWeek .cday.red.sel{border-color:#b91c1c!important;box-shadow:0 0 0 2px rgba(185,28,28,.45)!important}
+.redbtn{display:flex;align-items:center;gap:8px;width:100%;justify-content:center;min-height:38px;margin:6px 0 10px;border-radius:12px;font-weight:800;font-size:13px;background:#fff;border:1.5px solid #fca5a5;color:#b91c1c;cursor:pointer}
+.clegend .crl{font-style:normal;background:#fca5a5;color:#7f1d1d;border-radius:6px;padding:1px 6px;font-weight:800}
+.redbtn i{width:14px;height:14px;border-radius:4px;background:#ef4444}
+.redbtn.on{background:#fee2e2}
+.redbtn.on i{background:#fff;border:2px solid #ef4444}
+
 #tsWeek .chol{background:linear-gradient(90deg,#fff3c4,#fde68a)!important;color:#7a5a06!important}
 .whol{background:linear-gradient(90deg,#fff3c4,#fde68a);color:#7a5a06;border-radius:10px;padding:7px 12px;font-weight:800;font-size:13px;margin-bottom:6px}
 .tstrip{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:4px 0 16px;padding:12px 16px;border-radius:18px;background:linear-gradient(120deg,rgba(168,85,247,.12),rgba(240,171,252,.18));border:1px solid #ead9fb}
@@ -2943,7 +2955,7 @@ function renderTeacher(){
   const cellHTML=d=>{const k=localDate(d),out=d.getMonth()!==calM,tk=tdl.filter(t=>t.due===k),open=tk.filter(t=>!t.done),ev=evs0.filter(e=>e.d===k),ls=(tt[d.getDay()]||[]).length,pl=!!(plan[k]&&plan[k].trim());
     const chips=[...specialOf(k).map(n=>`<i class="chol">${esc(n)}</i>`),...ev.map(e=>`<i class="ce">${esc(e.n)}</i>`),...open.slice(0,2).map(t=>`<i class="ct">${esc(t.t)}</i>`)];
     const more=specialOf(k).length+ev.length+open.length-chips.length;
-    const dow=(d.getDay()+6)%7;return `<button class="cday ${out?'out':''} ${k===todayK?'tod':''} ${k===calSel?'sel':''} ${dow>4?'wkd':''}" data-day="${k}" aria-label="${esc(d.toDateString())}${open.length?', '+open.length+' tasks':''}${ev.length?', '+ev.length+' events':''}"><span class="cn">${d.getDate()}</span><span class="cchips">${chips.join('')}${more>0?`<i class="cm">+${more}</i>`:''}</span><span class="cdots">${ls?`<em title="${ls} lessons">${ls}</em>`:''}${pl?'<span class="pfl" title="Has plans"><svg class="mf" viewBox="-12 -12 24 24" aria-hidden="true"><g fill="#e879f9"><ellipse transform="rotate(0)" cy="-5.5" rx="3.4" ry="5"/><ellipse transform="rotate(72)" cy="-5.5" rx="3.4" ry="5"/><ellipse transform="rotate(144)" cy="-5.5" rx="3.4" ry="5"/><ellipse transform="rotate(216)" cy="-5.5" rx="3.4" ry="5"/><ellipse transform="rotate(288)" cy="-5.5" rx="3.4" ry="5"/></g><circle r="2.4" fill="#fde68a"/></svg></span>':''}${tk.length&&!open.length?'<s title="All done">✓</s>':''}</span></button>`};
+    const dow=(d.getDay()+6)%7;return `<button class="cday ${(X().red||{})[k]?'red':''} ${out?'out':''} ${k===todayK?'tod':''} ${k===calSel?'sel':''} ${dow>4?'wkd':''}" data-day="${k}" aria-label="${esc(d.toDateString())}${open.length?', '+open.length+' tasks':''}${ev.length?', '+ev.length+' events':''}"><span class="cn">${d.getDate()}</span><span class="cchips">${chips.join('')}${more>0?`<i class="cm">+${more}</i>`:''}</span><span class="cdots">${ls?`<em title="${ls} lessons">${ls}</em>`:''}${pl?'<span class="pfl" title="Has plans"><svg class="mf" viewBox="-12 -12 24 24" aria-hidden="true"><g fill="#e879f9"><ellipse transform="rotate(0)" cy="-5.5" rx="3.4" ry="5"/><ellipse transform="rotate(72)" cy="-5.5" rx="3.4" ry="5"/><ellipse transform="rotate(144)" cy="-5.5" rx="3.4" ry="5"/><ellipse transform="rotate(216)" cy="-5.5" rx="3.4" ry="5"/><ellipse transform="rotate(288)" cy="-5.5" rx="3.4" ry="5"/></g><circle r="2.4" fill="#fde68a"/></svg></span>':''}${tk.length&&!open.length?'<s title="All done">✓</s>':''}</span></button>`};
   const tdK=todayK,tdD=new Date(),tdLs=(tt[tdD.getDay()]||[]).slice().sort((x,y)=>x.s.localeCompare(y.s)),tdNow=tdLs.find(x=>x.s<=hm&&x.e>hm),tdNext=tdLs.find(x=>x.s>hm),tdOpen=tdl.filter(t=>t.due===tdK&&!t.done),tdDone=tdl.filter(t=>t.due===tdK&&t.done).length,tdEv=evs0.filter(e=>e.d===tdK),tdSp=specialOf(tdK),tdPl=(plan[tdK]||'').trim();
   const todayStrip=`<div class="tstrip">
     <div class="tsl"><span class="tsk">Today</span><b>${esc(tdD.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}))}</b>${calSel!==tdK?'<button class="pill" data-cal="0">Show today</button>':''}</div>
@@ -2960,7 +2972,7 @@ function renderTeacher(){
   <div class="calwrap">
     <div class="cal"><div class="cdow">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<span>${x}</span>`).join('')}</div>
       <div class="cgrid">${cells.slice(0,rows).map(cellHTML).join('')}</div>
-      <p class="hint clegend"><i class="ce">Event</i> <i class="ct">Task</i> <em>2</em> lessons <span class="pfl"><svg class="mf" viewBox="-12 -12 24 24" aria-hidden="true"><g fill="#e879f9"><ellipse transform="rotate(0)" cy="-5.5" rx="3.4" ry="5"/><ellipse transform="rotate(72)" cy="-5.5" rx="3.4" ry="5"/><ellipse transform="rotate(144)" cy="-5.5" rx="3.4" ry="5"/><ellipse transform="rotate(216)" cy="-5.5" rx="3.4" ry="5"/><ellipse transform="rotate(288)" cy="-5.5" rx="3.4" ry="5"/></g><circle r="2.4" fill="#fde68a"/></svg></span> has plans</p></div>
+      <p class="hint clegend"><i class="ce">Event</i> <i class="ct">Task</i> <i class="crl">Red day</i> <em>2</em> lessons <span class="pfl"><svg class="mf" viewBox="-12 -12 24 24" aria-hidden="true"><g fill="#e879f9"><ellipse transform="rotate(0)" cy="-5.5" rx="3.4" ry="5"/><ellipse transform="rotate(72)" cy="-5.5" rx="3.4" ry="5"/><ellipse transform="rotate(144)" cy="-5.5" rx="3.4" ry="5"/><ellipse transform="rotate(216)" cy="-5.5" rx="3.4" ry="5"/><ellipse transform="rotate(288)" cy="-5.5" rx="3.4" ry="5"/></g><circle r="2.4" fill="#fde68a"/></svg></span> has plans</p></div>
     <aside class="cpanel">
       <div class="pdiv" aria-hidden="true"><i></i><svg class="mf" viewBox="-12 -12 24 24" aria-hidden="true"><g fill="#e879f9"><ellipse transform="rotate(0)" cy="-5.5" rx="3.4" ry="5"/><ellipse transform="rotate(72)" cy="-5.5" rx="3.4" ry="5"/><ellipse transform="rotate(144)" cy="-5.5" rx="3.4" ry="5"/><ellipse transform="rotate(216)" cy="-5.5" rx="3.4" ry="5"/><ellipse transform="rotate(288)" cy="-5.5" rx="3.4" ry="5"/></g><circle r="2.4" fill="#fde68a"/></svg><i></i></div><h3>${esc(sd.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'}))}${sk===todayK?' <span class="tbadge">Today</span>':''}</h3>
       ${specialOf(sk).map(n=>`<div class="whol">${esc(n)}</div>`).join('')}
@@ -2968,6 +2980,7 @@ function renderTeacher(){
       <div class="psec"><h4>Lessons</h4>${sls.length?`<div class="wls">${sls.map(x=>`<span><b>${esc(x.s)}–${esc(x.e)}</b> ${esc(x.w)}</span>`).join('')}</div>`:'<p class="hint">No lessons on this day.</p>'}</div>
       <div class="psec"><h4>Tasks</h4><div class="todos">${stk.map(t=>tdRow(t,true)).join('')||''}</div>
         <label class="sr" for="ad-${sk}">Add a task</label><input id="ad-${sk}" class="wadd" data-addday="${sk}" maxlength="100" placeholder="+ Add a task, press Enter"></div>
+      <button class="redbtn ${(X().red||{})[sk]?'on':''}" data-red="${sk}"><i></i>${(X().red||{})[sk]?'Remove red':'Mark this day red'}</button>
       <div class="psec"><h4>Event</h4><label class="sr" for="ae-${sk}">Add an event</label><input id="ae-${sk}" class="wadd" data-addev="${sk}" maxlength="50" placeholder="+ Exam, holiday, meeting… press Enter"></div>
       <div class="psec"><h4>Plans and notes</h4><label class="sr" for="pl-${sk}">Plans for this day</label><textarea id="pl-${sk}" class="wplan" data-plan="${sk}" placeholder="Lesson plan, things to bring, reminders…">${esc(plan[sk]||'')}</textarea></div>
     </aside>
@@ -2980,6 +2993,7 @@ $('v-teacher').addEventListener('click',e=>{
   const b=e.target.closest('[data-td]');if(b){e.preventDefault();tdAct(b);return}
   const c=e.target.closest('[data-cal]');if(c){if(c.dataset.cal==='0'){const n=new Date();calY=n.getFullYear();calM=n.getMonth();calSel=localDate()}else{calM+= +c.dataset.cal;if(calM<0){calM=11;calY--}if(calM>11){calM=0;calY++}}renderTeacher();return}
   const d=e.target.closest('[data-day]');if(d){calSel=d.dataset.day;const dt=new Date(calSel+'T00:00');if(dt.getMonth()!==calM){calM=dt.getMonth();calY=dt.getFullYear()}sfx.tick();renderTeacher();return}
+  const rb=e.target.closest('[data-red]');if(rb){const R=X().red&&typeof X().red==='object'?X().red:(X().red={});const k=rb.dataset.red;if(R[k])delete R[k];else R[k]=1;persist('main');try{(R[k]?sfx.pop:sfx.down)()}catch(x){}renderTeacher();return}
   const x=e.target.closest('[data-delev]');if(x){X().events=(X().events||[]).filter(ev=>ev.id!==x.dataset.delev);persist('main');renderTeacher();renderHome();return}
 });
 $('v-teacher').addEventListener('input',e=>{const k=e.target.dataset.plan;if(k){const P=X().plan||(X().plan={});if(e.target.value.trim())P[k]=e.target.value;else delete P[k];persist('main')}if(e.target.id==='memo'){X().memo=e.target.value;persist('main')}});
