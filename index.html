@@ -601,7 +601,7 @@ input[type=number],select{width:100%;min-height:44px;border:3px solid var(--line
   </div>
   <div id="attMonth" hidden>
     <div class="mhead"><button id="mPrev" aria-label="Previous month">◀</button><h2 id="mName"></h2><button id="mNext" aria-label="Next month">▶</button></div>
-    <div class="legend"><span><i class="c p">✓</i> Present</span><span><i class="c l">L</i> Late</span><span><i class="c a">✗</i> Absent</span><span><i class="c e">E</i> Excused</span><span><i class="c n">·</i> Not marked</span></div>
+    <div class="legend"><span><i class="c p">✓</i> Present</span><span><i class="c l">L</i> Late</span><span><i class="c a">✗</i> Absent</span><span><i class="c e">R</i> Replace</span><span><i class="c n">·</i> Not marked</span></div>
     <div class="mtot" id="mTot"></div>
     <div class="card scroll mcard" id="mGrid"></div>
   </div>
@@ -2129,8 +2129,8 @@ $('gsCopy').onclick=async()=>{
 };
 
 /* ---------- attendance ---------- */
-const AST={p:'<span class="si">✓</span> Present',l:'<span class="si">⏰</span> Late',a:'<span class="si">✗</span> Absent',e:'<span class="si">📝</span> Excused'};
-const AWORD={p:'Present',l:'Late',a:'Absent',e:'Excused'};
+const AST={p:'<span class="si">✓</span> Present',l:'<span class="si">⏰</span> Late',a:'<span class="si">✗</span> Absent',e:'<span class="si">↻</span> Replace'};
+const AWORD={p:'Present',l:'Late',a:'Absent',e:'Replace'};
 const localDate=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const niceDate=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})};
 $('attDate').value=localDate();
@@ -2143,7 +2143,7 @@ function renderAtt(){
   if(attTab==='month') renderMonth(c);
   const day=c.att[attDay()]||{},list=[...new Set(c.students)];
   const cnt={p:0,l:0,a:0,e:0,n:0};list.forEach(n=>cnt[day[n]||'n']++);
-  $('attSum').innerHTML=`<span>Present ${cnt.p}</span><span>Late ${cnt.l}</span><span>Absent ${cnt.a}</span><span>Excused ${cnt.e}</span><span style="color:var(--mute)">Not marked ${cnt.n}</span>`;
+  $('attSum').innerHTML=`<span>Present ${cnt.p}</span><span>Late ${cnt.l}</span><span>Absent ${cnt.a}</span><span>Replace ${cnt.e}</span><span style="color:var(--mute)">Not marked ${cnt.n}</span>`;
   if(!list.length){$('attList').innerHTML='<div class="card emptyB"><h2>No students yet</h2><p class="hint">Tap “Edit students” to add names.</p></div>';}
   else $('attList').innerHTML=list.map(n=>{
     let days=0,came=0;for(const k in c.att){const s=c.att[k][n];if(s){days++;if(s==='p'||s==='l')came++}}
@@ -2159,7 +2159,7 @@ function setTab(t){attTab=t;$('tabMark').classList.toggle('on',t==='mark');$('ta
 $('tabMark').onclick=()=>setTab('mark');$('tabMonth').onclick=()=>setTab('month');
 $('mPrev').onclick=()=>{mM--;if(mM<0){mM=11;mY--}renderAtt()};
 $('mNext').onclick=()=>{mM++;if(mM>11){mM=0;mY++}renderAtt()};
-const SYM={p:'✓',l:'L',a:'✗',e:'E'};
+const SYM={p:'✓',l:'L',a:'✗',e:'R'};
 function renderMonth(c){
   $('mName').textContent=new Date(mY,mM,1).toLocaleDateString(undefined,{month:'long',year:'numeric'});
   const pre=mY+'-'+String(mM+1).padStart(2,'0')+'-';
@@ -2768,7 +2768,7 @@ T.report=()=>{
     const pct=days?Math.round((cntA.p+cntA.l)/days*100):null;
     body=`<div class="card report" id="cert"><div class="rph"><span class="av" style="width:64px;height:64px;font-size:30px;background:${COLORS[(n.charCodeAt(0)+n.length)%COLORS.length]}">${esc(n[0].toUpperCase())}</span><div><h2>${esc(n)}</h2><p class="hint">${esc(c.name)} · Report on ${esc(niceDate(localDate()))}${c.bday&&c.bday[n]?` · Birthday ${esc(new Date(c.bday[n]+'T00:00').toLocaleDateString(undefined,{day:'numeric',month:'long'}))}`:''}</p></div></div>
       <div class="mtot"><div><b>${pct===null?'–':pct+'%'}</b><span>attendance (all days)</span></div><div><b>${mD?Math.round(mC/mD*100)+'%':'–'}</b><span>attendance this month</span></div><div><b>${stk.length}</b><span>stickers earned</span></div><div><b>${hw.length?hwDone.length+'/'+hw.length:'–'}</b><span>homework handed in</span></div></div>
-      <h3 class="rh">Attendance</h3><p>Present ${cntA.p} · Late ${cntA.l} · Absent ${cntA.a} · Excused ${cntA.e}${days?` (out of ${days} day${days===1?'':'s'} marked)`:''}</p>
+      <h3 class="rh">Attendance</h3><p>Present ${cntA.p} · Late ${cntA.l} · Absent ${cntA.a} · Replace ${cntA.e}${days?` (out of ${days} day${days===1?'':'s'} marked)`:''}</p>
       <h3 class="rh">Stickers</h3><p class="rstk">${stk.length?stk.slice(-40).map(s=>esc(s.k)).join(' '):'No stickers yet.'}</p>${(c.spent||{})[n]?`<p class="hint">${c.spent[n]} stickers spent in the Sticker Shop.</p>`:''}
       ${hw.length?`<h3 class="rh">Homework</h3><p>${miss.length?'Not handed in yet: '+miss.map(h=>esc(h.title)).join(', '):'Everything handed in'}</p>`:''}
       ${moodK?`<h3 class="rh">Latest mood</h3><p>${esc(c.mood[moodK][n])} on ${esc(niceDate(moodK))}</p>`:''}
