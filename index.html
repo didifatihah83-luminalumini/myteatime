@@ -1056,6 +1056,73 @@ textarea{border-style:solid!important}
 .lim{background:#fb7185!important}
 .limrow{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}.limrow label{margin:0}.limrow input{width:min(100%,320px);accent-color:#8b5cf6}
 @media (prefers-reduced-motion:reduce){.treecard .tf,.treecard.loud .treesvg{animation:none}}
+
+/* noise meter scene */
+.scene{position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(180deg,#a9dcff 0%,#cfe9ff 38%,#efe4ff 75%,#f7f1ff 100%);padding:10px 0 0;transition:background .8s}
+.scene .treesvg{position:relative;z-index:2}
+.sun{position:absolute;left:7%;top:8%;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle,#fff6c2 0 45%,#ffe27a 60%,rgba(255,226,122,0) 72%);box-shadow:0 0 60px 20px rgba(255,236,150,.55);animation:sunb 5s ease-in-out infinite;transition:opacity .8s;z-index:0}
+@keyframes sunb{50%{transform:scale(1.08)}}
+.cloud{position:absolute;z-index:1;width:120px;height:38px;border-radius:40px;background:#fff;opacity:.92;left:-160px;animation:cloudgo linear infinite;transition:background .8s,opacity .8s;filter:drop-shadow(0 6px 8px rgba(120,140,200,.18))}
+.cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
+.cloud::before{width:56px;height:56px;left:18px;top:-28px}.cloud::after{width:42px;height:42px;left:62px;top:-18px}
+.cloud.c1{top:9%;animation-duration:46s;animation-delay:-8s}
+.cloud.c2{top:22%;animation-duration:64s;animation-delay:-30s;transform:scale(.7)}
+.cloud.c3{top:4%;animation-duration:80s;animation-delay:-55s;transform:scale(1.25);opacity:.8}
+.cloud.c4{top:32%;animation-duration:52s;animation-delay:-20s;transform:scale(.55);opacity:.75}
+.cloud.c5{top:14%;animation-duration:70s;animation-delay:-42s;transform:scale(.9)}
+.cloud.c6{top:40%;animation-duration:90s;animation-delay:-70s;transform:scale(.6);opacity:.7}
+@keyframes cloudgo{from{left:-180px}to{left:calc(100% + 40px)}}
+.bird{position:absolute;z-index:1;width:46px;height:28px;left:-40px;fill:#4b3f72;animation:birdgo linear infinite}
+.bird .wing{transform-origin:50% 50%;transform-box:fill-box;animation:flap .32s ease-in-out infinite alternate}
+@keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(-.5)}}
+.bird.b1{top:12%;animation-duration:15s;animation-delay:-2s}
+.bird.b2{top:16%;animation-duration:15s;animation-delay:-2.6s;width:36px}
+.bird.b3{top:9%;animation-duration:15s;animation-delay:-3.1s;width:32px}
+.bird.b4{top:28%;animation-duration:21s;animation-delay:-11s;width:40px}
+.bird.b5{top:6%;animation-duration:26s;animation-delay:-17s;width:28px;opacity:.7}
+.bird.b6{top:34%;animation-duration:18s;animation-delay:-7s;width:38px;animation-name:birdback}
+.bird.b7{top:20%;animation-duration:30s;animation-delay:-22s;width:26px;opacity:.6;animation-name:birdback}
+@keyframes birdgo{0%{left:-40px;transform:translateY(0)}25%{transform:translateY(-14px)}50%{transform:translateY(6px)}75%{transform:translateY(-10px)}100%{left:calc(100% + 40px);transform:translateY(0)}}
+@keyframes birdback{0%{left:calc(100% + 40px);transform:scaleX(-1) translateY(0)}50%{transform:scaleX(-1) translateY(-12px)}100%{left:-40px;transform:scaleX(-1) translateY(0)}}
+.meadow{position:absolute;left:0;right:0;bottom:0;height:15%;z-index:1;background:radial-gradient(120% 140% at 20% 100%,#7cc95a 0 55%,transparent 56%),radial-gradient(120% 160% at 85% 100%,#6dbb4c 0 55%,transparent 56%),linear-gradient(180deg,#9bd877,#5fae45);border-radius:50% 50% 0 0/30% 30% 0 0;transition:filter .8s}
+.treecard.loud .meadow{filter:saturate(.4) brightness(.75)}
+#toolBody.fsmode .meadow{height:12%}
+/* critters */
+#critters .hop{animation:hop 1.6s ease-in-out infinite}
+@keyframes hop{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-16px)}}
+#critters .bunny{animation:bunnygo 16s ease-in-out infinite}
+@keyframes bunnygo{0%,100%{transform:translateX(0)}45%{transform:translateX(150px)}50%{transform:translateX(150px) scaleX(-1)}95%{transform:translateX(0) scaleX(-1)}}
+#critters .ears{transform-box:fill-box;transform-origin:50% 100%;animation:ears 2.4s ease-in-out infinite}
+@keyframes ears{0%,80%,100%{transform:rotate(0)}88%{transform:rotate(-10deg)}}
+#critters .hedge{animation:hedgego 22s linear infinite}
+@keyframes hedgego{0%{transform:translateX(0)}48%{transform:translateX(-110px)}50%{transform:translateX(-110px) scaleX(-1)}98%{transform:translateX(0) scaleX(-1)}100%{transform:translateX(0)}}
+#critters .walk{animation:waddle .5s ease-in-out infinite alternate}
+@keyframes waddle{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-2px) rotate(2deg)}}
+#critters .ducks{animation:duckgo 28s linear infinite}
+@keyframes duckgo{from{transform:translate(-110px,462px) scale(1.3)}to{transform:translate(720px,462px) scale(1.3)}}
+#critters .wad{transform-box:fill-box;transform-origin:50% 100%;animation:wad .45s ease-in-out infinite alternate}
+#critters .d1 .wad{animation-delay:-.2s}#critters .d2 .wad{animation-delay:-.35s}
+@keyframes wad{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+#critters .slide{animation:slide 30s ease-in-out infinite alternate}
+@keyframes slide{to{transform:translateX(-50px)}}
+#critters .scare{transform-box:fill-box;transform-origin:50% 100%}
+/* loud: stormy sky, scared animals */
+.treecard.loud .scene{background:linear-gradient(180deg,#5b5478 0%,#7b7398 45%,#b9b0cc 100%)}
+.treecard.loud .sun{opacity:0}
+.treecard.loud .cloud{background:#8d86a6;opacity:1}
+.treecard.loud .bird{animation-duration:5s}
+.treecard.loud #critters .scare{animation:scared .25s ease-in-out infinite}
+@keyframes scared{0%,100%{transform:translate(0,0) scale(.94,1.04)}50%{transform:translate(1px,-3px) scale(1.04,.94)}}
+.treecard.loud #critters .ears{transform:rotate(60deg)}
+/* full screen */
+#toolBody.fsmode{position:fixed;inset:0;z-index:9999;background:#06040b;overflow:auto;padding:14px 18px;margin:0;max-width:none}
+#toolBody.fsmode>:not(.treecard){display:none}
+#toolBody.fsmode .treecard{min-height:calc(100vh - 28px);max-width:none;margin:0}
+#toolBody.fsmode .scene{flex:1;display:flex;align-items:flex-end;justify-content:center}
+#toolBody.fsmode .treesvg{max-width:none;width:auto;height:calc(100vh - 330px);min-height:320px}
+html.nzfs,html.nzfs body{overflow:hidden}
+html.nzfs .nav,html.nzfs .petals{display:none}
+@media (prefers-reduced-motion:reduce){.cloud,.bird,#critters *{animation:none!important}}
 /* multiple choice quiz */
 .qztop{display:flex;justify-content:space-between;align-items:center;width:100%;gap:10px}.qztop .hint{margin:0}
 .qzsc{font-weight:800;font-size:13px;color:#6d28d9;background:#efe7fd;border-radius:999px;padding:5px 12px}
@@ -2178,8 +2245,9 @@ T.noise=()=>{
   TB().innerHTML=head('noise','Keep the class calm and the tree stays full of flowers. When it gets too loud, the flowers fall.',true)+`
   <div class="card treecard ${nz.stream?'live':''}" id="nzBox">
     <div class="treetop"><div><div class="nzword" id="nzWord">${nz.stream||nz.demo?'Listening…':'Press Start to listen'}</div><div class="hint" id="nzCount">${on} of ${nz.fl.length} flowers on the tree</div></div>
-      <div class="btns"><button class="go" data-a="nzGo">${nz.stream?'Stop':'Start listening'}</button><button data-a="nzReset">Bloom again</button></div></div>
+      <div class="btns"><button class="go" data-a="nzGo">${nz.stream?'Stop':'Start listening'}</button><button data-a="nzReset">Bloom again</button><button class="pill" data-a="nzFs" id="nzFsB">${document.getElementById('toolBody')&&$('toolBody').classList.contains('fsmode')?'Exit full screen':'Full screen'}</button></div></div>
     <div class="rules" id="nzRules">${nzRulesHTML(on)}</div>
+    <div class="scene" id="nzScene"><i class="sun"></i><i class="meadow"></i><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i><i class="cloud c4"></i><i class="cloud c5"></i><i class="cloud c6"></i><svg class="bird b1" viewBox="-14 -8 28 16" aria-hidden="true"><g class="wing"><path d="M0 0C-4-6-9-6-13-2C-9-3-5-2 0 2Z"/><path d="M0 0C4-6 9-6 13-2C9-3 5-2 0 2Z"/></g><circle r="1.6"/></svg><svg class="bird b2" viewBox="-14 -8 28 16" aria-hidden="true"><g class="wing"><path d="M0 0C-4-6-9-6-13-2C-9-3-5-2 0 2Z"/><path d="M0 0C4-6 9-6 13-2C9-3 5-2 0 2Z"/></g><circle r="1.6"/></svg><svg class="bird b3" viewBox="-14 -8 28 16" aria-hidden="true"><g class="wing"><path d="M0 0C-4-6-9-6-13-2C-9-3-5-2 0 2Z"/><path d="M0 0C4-6 9-6 13-2C9-3 5-2 0 2Z"/></g><circle r="1.6"/></svg><svg class="bird b4" viewBox="-14 -8 28 16" aria-hidden="true"><g class="wing"><path d="M0 0C-4-6-9-6-13-2C-9-3-5-2 0 2Z"/><path d="M0 0C4-6 9-6 13-2C9-3 5-2 0 2Z"/></g><circle r="1.6"/></svg><svg class="bird b5" viewBox="-14 -8 28 16" aria-hidden="true"><g class="wing"><path d="M0 0C-4-6-9-6-13-2C-9-3-5-2 0 2Z"/><path d="M0 0C4-6 9-6 13-2C9-3 5-2 0 2Z"/></g><circle r="1.6"/></svg><svg class="bird b6" viewBox="-14 -8 28 16" aria-hidden="true"><g class="wing"><path d="M0 0C-4-6-9-6-13-2C-9-3-5-2 0 2Z"/><path d="M0 0C4-6 9-6 13-2C9-3 5-2 0 2Z"/></g><circle r="1.6"/></svg><svg class="bird b7" viewBox="-14 -8 28 16" aria-hidden="true"><g class="wing"><path d="M0 0C-4-6-9-6-13-2C-9-3-5-2 0 2Z"/><path d="M0 0C4-6 9-6 13-2C9-3 5-2 0 2Z"/></g><circle r="1.6"/></svg>
     <svg class="treesvg" id="treeSvg" viewBox="-20 -50 640 520" aria-label="A tree with ${on} flowers">
       <defs>
         <radialGradient id="lf" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#6fbf4a"/><stop offset=".55" stop-color="#3f8f34"/><stop offset="1" stop-color="#235c25"/></radialGradient>
@@ -2198,8 +2266,9 @@ T.noise=()=>{
       <g fill="#1f5222" opacity=".28">${Array.from({length:60},(_,k)=>{const c=TREE_CIRCLES[k%TREE_CIRCLES.length],a=k*2.39,rr=c[2]*(.25+((k*53)%60)/100);return `<ellipse cx="${(c[0]+Math.cos(a)*rr).toFixed(0)}" cy="${(c[1]+Math.sin(a)*rr).toFixed(0)}" rx="7" ry="3.5" transform="rotate(${(k*47)%180} ${(c[0]+Math.cos(a)*rr).toFixed(0)} ${(c[1]+Math.sin(a)*rr).toFixed(0)})"/>`}).join('')}</g>
       <g id="tground"></g>
       <g id="tflowers">${nz.fl.map((f,i)=>`<g transform="translate(${f.x.toFixed(1)},${f.y.toFixed(1)})" id="tf${i}" class="${f.on?'':'gone'}">${flowerShape(f.c)}</g>`).join('')}</g>
+      <g id="critters"><g transform="translate(40,460) scale(1.4)"><g class="crit bunny"><g class="hop"><g class="scare"><ellipse cx="0" cy="-12" rx="17" ry="13" fill="#fbf8ff"/><circle cx="-15" cy="-14" r="5" fill="#fff"/><ellipse cx="0" cy="-2" rx="13" ry="3" fill="#e9e2f5"/><circle cx="13" cy="-24" r="10" fill="#fbf8ff"/><g class="ears"><ellipse cx="9" cy="-42" rx="3.8" ry="12" fill="#fbf8ff" transform="rotate(-12 9 -42)"/><ellipse cx="9" cy="-42" rx="1.8" ry="8.5" fill="#f9c6e3" transform="rotate(-12 9 -42)"/><ellipse cx="17" cy="-41" rx="3.8" ry="12" fill="#fbf8ff" transform="rotate(14 17 -41)"/><ellipse cx="17" cy="-41" rx="1.8" ry="8.5" fill="#f9c6e3" transform="rotate(14 17 -41)"/></g><circle cx="17" cy="-26" r="1.7" fill="#2b2140"/><circle cx="22.5" cy="-22" r="1.6" fill="#f472b6"/><ellipse cx="13" cy="-20" rx="3" ry="1.6" fill="#fbcfe8" opacity=".8"/></g></g></g></g><g transform="translate(450,460) scale(1.35)"><g class="crit hedge"><g class="walk"><g class="scare"><path d="M-18 -10 l-3 -9 l7 3 z" fill="#6b4a33"/><path d="M-13 -10 l-3 -9 l7 3 z" fill="#6b4a33"/><path d="M-8 -10 l-3 -9 l7 3 z" fill="#6b4a33"/><path d="M-3 -10 l-3 -9 l7 3 z" fill="#6b4a33"/><path d="M2 -10 l-3 -9 l7 3 z" fill="#6b4a33"/><path d="M7 -10 l-3 -9 l7 3 z" fill="#6b4a33"/><path d="M12 -10 l-3 -9 l7 3 z" fill="#6b4a33"/><ellipse cx="0" cy="-8" rx="20" ry="12" fill="#8a6142"/><path d="M-20 -8a20 12 0 0 0 40 0" fill="#7a5238"/><path d="M14 -12c6 0 12 4 14 8c-6 2-12 2-16 0z" fill="#e8cfae"/><circle cx="28" cy="-4" r="2" fill="#2b2140"/><circle cx="19" cy="-9" r="1.4" fill="#2b2140"/><g class="legs" fill="#5b3c28"><rect x="-10" y="2" width="4" height="5" rx="2"/><rect x="8" y="2" width="4" height="5" rx="2"/></g></g></g></g></g><g class="crit ducks"><g class="duckrow"><g class="dk d0"><g transform="scale(1)"><g class="wad"><ellipse cx="0" cy="-10" rx="14" ry="10" fill="#ffd84d"/><path d="M-12 -14c-6-2-8 2-6 6z" fill="#f5c22b"/><circle cx="10" cy="-24" r="8" fill="#ffd84d"/><path d="M17 -24l8 2-8 3z" fill="#ff9f43"/><circle cx="12" cy="-26" r="1.5" fill="#2b2140"/><path d="M-4 -12c4 4 10 4 12-2" fill="none" stroke="#f0b81c" stroke-width="2" stroke-linecap="round"/><g fill="#ff9f43"><rect x="-5" y="-1" width="3" height="5" rx="1.5"/><rect x="3" y="-1" width="3" height="5" rx="1.5"/></g></g></g></g><g transform="translate(-30,0)"><g class="dk d1"><g transform="scale(0.6)"><g class="wad"><ellipse cx="0" cy="-10" rx="14" ry="10" fill="#ffd84d"/><path d="M-12 -14c-6-2-8 2-6 6z" fill="#f5c22b"/><circle cx="10" cy="-24" r="8" fill="#ffd84d"/><path d="M17 -24l8 2-8 3z" fill="#ff9f43"/><circle cx="12" cy="-26" r="1.5" fill="#2b2140"/><path d="M-4 -12c4 4 10 4 12-2" fill="none" stroke="#f0b81c" stroke-width="2" stroke-linecap="round"/><g fill="#ff9f43"><rect x="-5" y="-1" width="3" height="5" rx="1.5"/><rect x="3" y="-1" width="3" height="5" rx="1.5"/></g></g></g></g></g><g transform="translate(-52,0)"><g class="dk d2"><g transform="scale(0.6)"><g class="wad"><ellipse cx="0" cy="-10" rx="14" ry="10" fill="#ffd84d"/><path d="M-12 -14c-6-2-8 2-6 6z" fill="#f5c22b"/><circle cx="10" cy="-24" r="8" fill="#ffd84d"/><path d="M17 -24l8 2-8 3z" fill="#ff9f43"/><circle cx="12" cy="-26" r="1.5" fill="#2b2140"/><path d="M-4 -12c4 4 10 4 12-2" fill="none" stroke="#f0b81c" stroke-width="2" stroke-linecap="round"/><g fill="#ff9f43"><rect x="-5" y="-1" width="3" height="5" rx="1.5"/><rect x="3" y="-1" width="3" height="5" rx="1.5"/></g></g></g></g></g></g></g><g transform="translate(575,460) scale(1.3)"><g class="crit snail"><g class="slide"><g class="scare"><path d="M-16 0c0-6 6-8 30-6c6 0 10-6 10-12" fill="none" stroke="#c7e6a1" stroke-width="6" stroke-linecap="round"/><path d="M-16 0h40" stroke="#c7e6a1" stroke-width="6" stroke-linecap="round"/><circle cx="0" cy="-12" r="12" fill="#c084fc"/><path d="M0 -12m-7 0a7 7 0 1 0 7-7a4 4 0 1 1-4 4" fill="none" stroke="#7e22ce" stroke-width="2"/><path d="M22 -16l-2-8M25 -15l2-8" stroke="#a3c97a" stroke-width="1.6" stroke-linecap="round"/><circle cx="20" cy="-24" r="1.6" fill="#2b2140"/><circle cx="27" cy="-23" r="1.6" fill="#2b2140"/></g></g></g></g></g>
       <g id="tbflies"></g>
-    </svg>
+    </svg></div>
     <div class="meterrow"><span class="hint">Quiet</span><div class="tbar big"><i id="nzBar" style="width:${nz.lvl}%"></i><span class="lim" id="nzLim" style="left:${nz.limit}%"></span></div><span class="hint">Loud</span></div>
     <div class="limrow"><span class="hint">Now: <b id="nzLvl">0</b> · limit <b id="nzLimN">${nz.limit}</b></span><label for="nzL">How loud is too loud?</label><input type="range" id="nzL" data-i="nzL" min="15" max="95" value="${nz.limit}"></div>
     <div class="btns" style="justify-content:center"><button class="go" data-a="nzApply">Finish and apply to class</button><button class="pill" data-a="nzDemo">Try it without the microphone</button></div>
@@ -2210,7 +2279,7 @@ T.noise=()=>{
 I.nzL=el=>{nz.limit=+el.value;$('nzLim').style.left=nz.limit+'%';const n=$('nzLimN');if(n)n.textContent=nz.limit};
 const nzTier=on=>on>=30?'win':on>20?'safe':on>10?'lose':'punish';
 function nzRulesHTML(on){const t=nzTier(on);return `
-  <div class="rule win ${t==='win'?'now':''}"><b>30 flowers</b><span>Everyone gets a sticker 🦋</span></div>
+  <div class="rule win ${t==='win'?'now':''}"><b>30 flowers</b><span>Everyone gets a sticker</span></div>
   <div class="rule safe ${t==='safe'?'now':''}"><b>21 to 29</b><span>No sticker this time</span></div>
   <div class="rule lose ${t==='lose'?'now':''}"><b>20 or fewer</b><span>Everyone loses 1 sticker</span></div>
   <div class="rule punish ${t==='punish'?'now':''}"><b>10 or fewer</b><span>Lose 1 sticker and get a punishment</span></div>`}
@@ -2290,6 +2359,13 @@ A.nzApply=b=>{
     closeModal();nz.fl.forEach(f=>f.on=true);nz.ground=0;nz.msg=t==='win'?'Stickers given. Well done, everyone! 🌸':t==='safe'?'':'Stickers taken away.'+(t==='punish'?' Time for the punishment.':'');T.noise();renderClassBars();renderBoard();renderHome();
   };
 };
+A.nzFs=()=>{const tb=$('toolBody');const on=!tb.classList.contains('fsmode');nzSetFs(on)};
+function nzSetFs(on){const tb=$('toolBody');if(!tb)return;tb.classList.toggle('fsmode',on);document.documentElement.classList.toggle('nzfs',on);
+  try{if(on&&tb.requestFullscreen&&!document.fullscreenElement)tb.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
+  const b=$('nzFsB');if(b)b.textContent=on?'Exit full screen':'Full screen';try{sfx.whoosh()}catch(e){}}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){const tb=$('toolBody');if(tb&&tb.classList.contains('fsmode'))nzSetFs(false)}});
+addEventListener('hashchange',()=>{if(location.hash!=='#noise'){const tb=$('toolBody');if(tb&&tb.classList.contains('fsmode'))nzSetFs(false)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const tb=$('toolBody');if(tb&&tb.classList.contains('fsmode'))nzSetFs(false)}});
 A.nzReset=()=>{nz.fl.forEach(f=>f.on=true);nz.ground=0;T.noise();renderClassBars();sfx.chime()};
 A.nzDemo=()=>{nz.demo=15000;if(!nz.iv)nz.iv=setInterval(nzTick,250);const w=$('nzWord');if(w)w.textContent='Pretend noise, then quiet…'};
 A.nzGo=async()=>{
