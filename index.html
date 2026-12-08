@@ -1265,6 +1265,51 @@ html.nzfs .nav,html.nzfs .petals{display:none}
 .qzm{font-family:Fraunces,serif;font-size:20px;color:#7c3aed}
 .qzstk{display:flex;gap:8px;align-items:center;font-weight:700;font-size:13px;margin:8px 0;color:#4a4060}
 .qzstk input{width:18px;height:18px;accent-color:#7c3aed}
+
+/* parent report */
+.prctl{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:16px}
+.prctl select{min-width:220px}
+.prseg{display:flex;gap:4px;background:rgba(255,255,255,.08);border-radius:14px;padding:4px}
+.prseg button{min-height:38px;padding:0 14px;border-radius:10px;border:0;background:transparent;color:#e9e3ff;font-weight:800}
+.prseg button.on{background:#fff;color:#4c1d95}
+.prbtns{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.prwrap{display:flex;justify-content:center}
+.card.prep{width:100%;max-width:880px;padding:0!important;overflow:hidden;background:#fff!important;border:0!important;box-shadow:0 20px 60px rgba(0,0,0,.35)!important;color:#1d1730}
+.prtop{display:flex;align-items:center;gap:16px;padding:22px 28px;background:linear-gradient(120deg,#6d28d9,#a855f7 55%,#ec4899);color:#fff;position:relative;overflow:hidden}
+.prtop::after{content:"";position:absolute;right:-40px;top:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.12)}
+.prlogo{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.18);display:grid;place-items:center}.prlogo svg{width:34px;height:34px}
+.prtt{display:flex;flex-direction:column;flex:1}.prtt span{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.85}.prtt b{font-family:Fraunces,serif;font-size:26px;font-weight:600}
+.prper{text-align:right;display:flex;flex-direction:column;z-index:1}.prper span{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.8}.prper b{font-size:15px}
+.prname{display:flex;align-items:center;gap:18px;padding:22px 28px 8px}
+.prname .av{width:72px;height:72px;border-radius:22px;display:grid;place-items:center;color:#fff;font-size:34px;font-weight:800;flex:none}
+.prname h2{font-family:Fraunces,serif;font-size:clamp(28px,4vw,40px);margin:0;color:#1d1730!important}.prname p{margin:2px 0 0;color:#6a6283;font-weight:700}
+.prstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:14px 28px}
+.pst{border-radius:18px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;min-height:120px}
+.pst b{font-family:Fraunces,serif;font-size:40px;line-height:1}.pst span{font-size:12px;font-weight:800;color:#4a4060}
+.pst.s1{background:#f5f0ff}.pst.s2{background:#fff0f7}.pst.s2 b{color:#db2777}.pst.s3{background:#eef6ff}.pst.s3 b{color:#2563eb}.pst.s4{background:#effcf4}.pst.s4 b{color:#16a34a}
+.pring{width:78px;height:78px}.pring text{font-family:Fraunces,serif;font-size:18px;font-weight:700;fill:#5b21b6}
+.prsec{padding:12px 28px}.prsec h3{font-size:13px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#7c3aed;margin:0 0 8px}
+.prsec.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.pbar{display:flex;height:16px;border-radius:99px;overflow:hidden;background:#f1f0f5}
+.pleg{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;font-weight:700;font-size:13px}.pleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.pmut{color:#8a80a3;font-weight:700;font-size:13px;margin:0}
+.pcat,.ptop,.phw{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.pcat li,.ptop li{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:12px;background:#faf8ff;font-weight:700}
+.pcat b{font-family:Fraunces,serif;font-size:20px;color:#7c3aed}.ptop b{color:#db2777;font-size:13px}
+.pstk{font-size:24px;line-height:1.5;margin:0}
+.phw li{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}.phw i{width:18px;height:18px;border-radius:6px;border:2px solid #d4d0e0;flex:none}.phw li.ok i{background:#22c55e;border-color:#22c55e;box-shadow:inset 0 0 0 3px #fff}
+.pcom{min-height:70px;padding:12px 14px;border-radius:14px;background:#fbfaff;border:1.5px dashed #d8c7fb;font-size:15px;line-height:1.6;white-space:pre-wrap;outline:none}
+.pcom:focus{border-style:solid;border-color:#a855f7;background:#fff}
+.pcom:empty::before{content:attr(data-ph);color:#a8a0bd}
+.prsign{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:26px 28px 30px}
+.prsign div{display:flex;flex-direction:column;gap:6px}.prsign i{height:1.5px;background:#cfc8e0;margin-top:30px}.prsign span{font-size:12px;font-weight:800;color:#6a6283}
+@media(max-width:700px){.prstats{grid-template-columns:repeat(2,minmax(0,1fr))}.prsec.two{grid-template-columns:1fr}.prtop{flex-wrap:wrap}.prper{text-align:left}}
+/* show to parents mode */
+#toolBody.rpshow{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 30% 0%,#2e1065,#0b0712 70%);overflow:auto;padding:30px 16px;max-width:none;margin:0}
+#toolBody.rpshow>:not(.prwrap){display:none}
+#toolBody.rpshow .prep{max-width:960px;transform-origin:top center}
+.rpclose{position:fixed;top:14px;right:16px;z-index:10000;background:#fff!important;color:#4c1d95!important}
+@media print{.prep{box-shadow:none!important;max-width:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.pcom{border:1px solid #e5e0f0!important;background:#fff!important}.pcom:empty::before{content:""}}
 /* multiple choice quiz */
 .qztop{display:flex;justify-content:space-between;align-items:center;width:100%;gap:10px}.qztop .hint{margin:0}
 .qzsc{font-weight:800;font-size:13px;color:#6d28d9;background:#efe7fd;border-radius:999px;padding:5px 12px}
@@ -2777,28 +2822,62 @@ A.hwTog=b=>{const h=hwFind(b.dataset.h);if(!h)return;(h.done[b.dataset.n]?sfx.do
 A.hwAll=b=>{const h=hwFind(b.dataset.h);if(!h)return;kids().forEach(n=>h.done[n]=1);persist(cur);T.homework();renderClassBars()};
 A.hwDel=b=>{if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Tap again to delete';return}cls().hw=cls().hw.filter(h=>h.id!==b.dataset.h);persist(cur);T.homework();renderClassBars()};
 
-/* 📄 student report */
-const rp={n:''};
+/* student report for parents */
+const rp={n:'',per:'term'};
+const ordN=n=>n+(n%10===1&&n%100!==11?'st':n%10===2&&n%100!==12?'nd':n%10===3&&n%100!==13?'rd':'th');
 T.report=()=>{
   if(!cls()){TB().innerHTML=head('report','',true)+noCls();return}
   const c=cls(),L=kids();if(!L.includes(rp.n))rp.n=L[0]||'';const n=rp.n;
+  const now=new Date();let from=0,perLab='All time';
+  if(rp.per==='month'){from=new Date(now.getFullYear(),now.getMonth(),1).getTime();perLab=now.toLocaleDateString(undefined,{month:'long',year:'numeric'})}
+  else if(rp.per==='term'){const f=new Date(now.getFullYear(),now.getMonth()-2,1);from=f.getTime();perLab=f.toLocaleDateString(undefined,{month:'short'})+' – '+now.toLocaleDateString(undefined,{month:'short',year:'numeric'})}
+  const inP=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).getTime()>=from};
   let body='<p class="hint">No students in this class yet.</p>';
   if(n){
-    const att=c.att||{},cntA={p:0,l:0,a:0,e:0};let days=0;for(const k in att){const s=att[k][n];if(s){cntA[s]++;days++}}
-    const pre=localDate().slice(0,8);let mD=0,mC=0;for(const k in att)if(k.startsWith(pre)){const s=att[k][n];if(s){mD++;if(s==='p'||s==='l')mC++}}
-    const stk=c.stickers[n]||[],hw=(c.hw||[]),hwDone=hw.filter(h=>h.done&&h.done[n]),miss=hw.filter(h=>!(h.done&&h.done[n]));
-    const moodK=Object.keys(c.mood||{}).sort().reverse().find(k=>c.mood[k][n]);
-    const pct=days?Math.round((cntA.p+cntA.l)/days*100):null;
-    body=`<div class="card report" id="cert"><div class="rph"><span class="av" style="width:64px;height:64px;font-size:30px;background:${COLORS[(n.charCodeAt(0)+n.length)%COLORS.length]}">${esc(n[0].toUpperCase())}</span><div><h2>${esc(n)}</h2><p class="hint">${esc(c.name)} · Report on ${esc(niceDate(localDate()))}${c.bday&&c.bday[n]?` · Birthday ${esc(new Date(c.bday[n]+'T00:00').toLocaleDateString(undefined,{day:'numeric',month:'long'}))}`:''}</p></div></div>
-      <div class="mtot"><div><b>${pct===null?'–':pct+'%'}</b><span>attendance (all days)</span></div><div><b>${mD?Math.round(mC/mD*100)+'%':'–'}</b><span>attendance this month</span></div><div><b>${stk.length}</b><span>stickers earned</span></div><div><b>${hw.length?hwDone.length+'/'+hw.length:'–'}</b><span>homework handed in</span></div></div>
-      <h3 class="rh">Attendance</h3><p>Present ${cntA.p} · Late ${cntA.l} · Absent ${cntA.a} · Replace ${cntA.e}${days?` (out of ${days} day${days===1?'':'s'} marked)`:''}</p>
-      <h3 class="rh">Stickers</h3><p class="rstk">${stk.length?stk.slice(-40).map(s=>esc(s.k)).join(' '):'No stickers yet.'}</p>${(c.spent||{})[n]?`<p class="hint">${c.spent[n]} stickers spent in the Sticker Shop.</p>`:''}
-      ${hw.length?`<h3 class="rh">Homework</h3><p>${miss.length?'Not handed in yet: '+miss.map(h=>esc(h.title)).join(', '):'Everything handed in'}</p>`:''}
-      ${moodK?`<h3 class="rh">Latest mood</h3><p>${esc(c.mood[moodK][n])} on ${esc(niceDate(moodK))}</p>`:''}
-      ${c.notes&&c.notes[n]?`<h3 class="rh">Teacher’s notes</h3><p class="rnote">${esc(c.notes[n])}</p>`:''}</div>`;
+    const att=c.att||{},A={p:0,l:0,a:0,e:0};let days=0;for(const k in att){if(!inP(k))continue;const v=att[k][n];if(v){A[v]++;days++}}
+    const pct=days?Math.round((A.p+A.l+A.e)/days*100):null;
+    const stk=(c.stickers[n]||[]).filter(x=>x.t>=from);
+    const cats=CATS(),byCat=cats.map(ct=>({...ct,k:stk.filter(x=>x.c===ct.id).length})).filter(x=>x.k);
+    const other=stk.filter(x=>!cats.some(ct=>ct.id===x.c)).length;
+    const rs={};stk.forEach(x=>{if(x.r)rs[x.r]=(rs[x.r]||0)+1});const tops=Object.entries(rs).sort((x,y)=>y[1]-x[1]).slice(0,4);
+    const Q=c.qz||{},qm=Q[n]||0,qr=qm?1+L.filter(o=>(Q[o]||0)>qm).length:0;
+    const hw=(c.hw||[]),hwDone=hw.filter(h=>h.done&&h.done[n]).length;
+    const PC=(c.pcom=c.pcom||{}),pc=PC[n]||{};
+    const seg=(k,lab,col)=>A[k]?`<i style="flex:${A[k]};background:${col}" title="${lab} ${A[k]}"></i>`:'';
+    const ring=v=>{const r=34,C=2*Math.PI*r,o=v===null?C:C*(1-v/100);return `<svg viewBox="0 0 80 80" class="pring"><circle cx="40" cy="40" r="${r}" fill="none" stroke="#ede9fe" stroke-width="9"/><circle cx="40" cy="40" r="${r}" fill="none" stroke="#7c3aed" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${o.toFixed(1)}" transform="rotate(-90 40 40)"/><text x="40" y="46" text-anchor="middle">${v===null?'–':v+'%'}</text></svg>`};
+    body=`<div class="prwrap"><article class="card prep" id="cert">
+      <header class="prtop"><div class="prlogo"><svg viewBox="-12 -12 24 24" aria-hidden="true"><g fill="#fff">${[0,72,144,216,288].map(a=>`<ellipse transform="rotate(${a})" cy="-5.5" rx="3.4" ry="5"/>`).join('')}</g><circle r="2.6" fill="#fde68a"/></svg></div>
+        <div class="prtt"><span>Student Progress Report</span><b>${esc(c.name)}</b></div><div class="prper"><span>Period</span><b>${esc(perLab)}</b></div></header>
+      <section class="prname"><span class="av" style="background:${COLORS[(n.charCodeAt(0)+n.length)%COLORS.length]}">${esc(n[0].toUpperCase())}</span><div><h2>${esc(n)}</h2><p>Prepared by Teacher Tea · ${esc(niceDate(localDate()))}</p></div></section>
+      <section class="prstats">
+        <div class="pst s1">${ring(pct)}<span>Attendance</span></div>
+        <div class="pst s2"><b>${stk.length}</b><span>Stickers earned</span></div>
+        <div class="pst s3"><b>${qm}</b><span>Quiz marks${qr?` · ${ordN(qr)} in class`:''}</span></div>
+        <div class="pst s4"><b>${hw.length?hwDone+'/'+hw.length:'–'}</b><span>Homework handed in</span></div>
+      </section>
+      <section class="prsec"><h3>Attendance</h3>${days?`<div class="pbar">${seg('p','Present','#22c55e')}${seg('l','Late','#f59e0b')}${seg('e','Replace','#8b5cf6')}${seg('a','Absent','#ef4444')}</div>
+        <div class="pleg"><span><i style="background:#22c55e"></i>Present ${A.p}</span><span><i style="background:#f59e0b"></i>Late ${A.l}</span><span><i style="background:#8b5cf6"></i>Replace ${A.e}</span><span><i style="background:#ef4444"></i>Absent ${A.a}</span><span class="pmut">${days} class${days===1?'':'es'} recorded</span></div>`:'<p class="pmut">No attendance recorded for this period.</p>'}</section>
+      <section class="prsec two"><div><h3>Stickers by area</h3>${byCat.length||other?`<ul class="pcat">${byCat.map(x=>`<li><span>${esc(x.n)}</span><b>${x.k}</b></li>`).join('')}${other?`<li><span>General</span><b>${other}</b></li>`:''}</ul>`:'<p class="pmut">No stickers yet for this period.</p>'}</div>
+        <div><h3>Praised for</h3>${tops.length?`<ul class="ptop">${tops.map(([r,k])=>`<li>${esc(r)}<b>× ${k}</b></li>`).join('')}</ul>`:'<p class="pmut">Nothing recorded yet.</p>'}</div></section>
+      ${stk.length?`<section class="prsec"><h3>Sticker collection</h3><p class="pstk">${stk.slice(-36).map(x=>esc(x.k)).join(' ')}</p></section>`:''}
+      ${hw.length?`<section class="prsec"><h3>Homework</h3><ul class="phw">${hw.slice(-8).map(h=>`<li class="${h.done&&h.done[n]?'ok':''}"><i></i>${esc(h.title)}</li>`).join('')}</ul></section>`:''}
+      <section class="prsec"><h3>Teacher’s comment</h3><div class="pcom" contenteditable="true" data-i="rpC" data-ph="Write a few words about ${esc(n)}’s progress, strengths and attitude…">${esc(pc.c||'')}</div></section>
+      <section class="prsec"><h3>How you can help at home</h3><div class="pcom" contenteditable="true" data-i="rpX" data-ph="Optional: one or two things to practise at home…">${esc(pc.x||'')}</div></section>
+      <footer class="prsign"><div><i></i><span>Teacher Tea</span></div><div><i></i><span>Parent / guardian</span></div></footer>
+    </article></div>`;
   }
-  TB().innerHTML=head('report','Everything about one student on one page.',true)+`<div class="row" style="margin-top:0"><div style="flex:1 1 220px"><label for="rpN">Student</label><select id="rpN" data-c="rpN">${L.map(x=>`<option ${x===n?'selected':''}>${esc(x)}</option>`).join('')}</select></div>${n?'<button class="go" data-a="print">Print report</button>':''}</div>${body}<p class="hint" id="prMsg"></p>`;
+  TB().innerHTML=head('report','A clear one-page report to show or print for parents.',true)+`<div class="prctl"><div><label for="rpN">Student</label><select id="rpN" data-c="rpN">${L.map(x=>`<option ${x===n?'selected':''}>${esc(x)}</option>`).join('')}</select></div>
+    <div class="seg prseg">${[['month','This month'],['term','Last 3 months'],['all','All time']].map(([v,t])=>`<button data-a="rpPer" data-v="${v}" class="${rp.per===v?'on':''}">${t}</button>`).join('')}</div>
+    ${n?`<div class="prbtns"><button class="pill" data-a="rpPrev" ${L.indexOf(n)<=0?'disabled':''}>◀ Previous</button><button class="pill" data-a="rpNext" ${L.indexOf(n)>=L.length-1?'disabled':''}>Next ▶</button><button class="pill" data-a="rpShow">Show to parents</button><button class="go" data-a="print">Print / Save PDF</button></div>`:''}</div>${body}<p class="hint" id="prMsg"></p>`;
 };
+A.rpPer=b=>{rp.per=b.dataset.v;T.report()};
+A.rpPrev=()=>{const L=kids();rp.n=L[Math.max(0,L.indexOf(rp.n)-1)];T.report()};
+A.rpNext=()=>{const L=kids();rp.n=L[Math.min(L.length-1,L.indexOf(rp.n)+1)];T.report()};
+A.rpShow=()=>{const tb=$('toolBody');const on=!tb.classList.contains('rpshow');tb.classList.toggle('rpshow',on);document.documentElement.classList.toggle('nzfs',on);
+  let x=$('rpX');if(on&&!x){x=document.createElement('button');x.id='rpX';x.className='pill rpclose';x.textContent='Close';x.onclick=()=>A.rpShow();document.body.appendChild(x)}else if(!on&&x)x.remove();try{sfx.whoosh()}catch(e){}};
+addEventListener('hashchange',()=>{const tb=$('toolBody');if(tb&&tb.classList.contains('rpshow')){tb.classList.remove('rpshow');document.documentElement.classList.remove('nzfs');const x=$('rpX');if(x)x.remove()}});
+I.rpC=el=>{const c=cls();if(!c||!rp.n)return;const P=(c.pcom=c.pcom||{});P[rp.n]={...(P[rp.n]||{}),c:el.innerText.trim()};persist()};
+I.rpX=el=>{const c=cls();if(!c||!rp.n)return;const P=(c.pcom=c.pcom||{});P[rp.n]={...(P[rp.n]||{}),x:el.innerText.trim()};persist()};
 I.rpN=el=>{rp.n=el.value;T.report();renderClassBars()};
 
 /* 📈 class progress */
