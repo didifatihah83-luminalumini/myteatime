@@ -412,7 +412,7 @@ input[type=number],select{width:100%;min-height:44px;border:3px solid var(--line
 .head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.head h2{margin:0}
 @media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="view" id="v-wheel">
+<section class="view cheer" id="v-wheel" style="--tc:#f97316">
  <div class="stage">
   <div class="pagehead"><a class="back" href="#class">← Class Management</a><h1>Team Wheel</h1><p>Type any names, pick how many teams, then spin.</p></div>
   <section class="wheelbox" aria-label="Wheel">
@@ -491,7 +491,7 @@ input[type=number],select{width:100%;min-height:44px;border:3px solid var(--line
 @keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
 @media(max-width:520px){.podium{gap:8px}.pod .medal{font-size:26px}}
 </style>
-<section class="view board" id="v-board">
+<section class="view board cheer" id="v-board" style="--tc:#ec4899">
   <div class="bhead">
     <div><a class="back" href="#class">← Class Management</a><h1>Sticker Board</h1><p>Good work, kindness, helping friends: give a sticker!</p><div class="classbar"></div></div>
     <div class="tools needclass">
@@ -580,7 +580,7 @@ input[type=number],select{width:100%;min-height:44px;border:3px solid var(--line
 .days button.on{background:var(--deep);color:#fff}
 @media(max-width:640px){.arow{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="view board" id="v-att">
+<section class="view board cheer" id="v-att" style="--tc:#8b5cf6">
   <div class="bhead">
     <div><a class="back" href="#class">← Class Management</a><h1>Attendance</h1><p>Tap to mark each student for the day.</p><div class="classbar"></div></div>
   </div>
@@ -780,14 +780,14 @@ button:hover:not(:disabled){animation:none;transform:translateY(-2px)}
 .tdy>span{font-size:28px}.tdy b{display:block}.tdy small{color:var(--mute);font-weight:700}
 @media print{body *{visibility:hidden!important}#cert,#cert *{visibility:visible!important}#cert{position:absolute;left:0;top:0;width:100%;margin:0}.floaty,.lock{display:none!important}}
 </style>
-<section class="view tview" id="v-class">
-  <div class="thead"><h1>Class Management</h1><p>Pick a class, then choose what to do.</p></div>
+<section class="view tview cheer" id="v-class" style="--tc:#a855f7">
+  <div class="thead cmban"><span class="cf f1"></span><span class="cf f2"></span><span class="cf f3"></span><span class="cf f4"></span><span class="cf f5"></span><span class="cf f6"></span><span class="cf f7"></span><span class="cf f8"></span><h1>Class Management</h1><p>Pick a class, then choose what to do.</p></div>
   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 class="hubh" style="margin:0">My classes</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pill add" data-new="1">+ New class</button><button class="pill" data-manage="1">Manage classes</button></div></div>
   <div class="hcs" id="homeClasses"></div>
   <div class="stats">
-    <div class="card stat"><b id="sStu">0</b><span>students</span></div>
-    <div class="card stat"><b id="sToday">0</b><span>stickers today</span></div>
-    <div class="card stat"><b id="sTop">–</b><span>superstar so far</span></div>
+    <div class="card stat st1"><b id="sStu">0</b><span>students</span></div>
+    <div class="card stat st2"><b id="sToday">0</b><span>stickers today</span></div>
+    <div class="card stat st3"><b id="sTop">–</b><span>superstar so far</span></div>
   </div>
   <div id="classHub"></div>
 </section>
@@ -1057,6 +1057,58 @@ textarea{border-style:solid!important}
 .limrow{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}.limrow label{margin:0}.limrow input{width:min(100%,320px);accent-color:#8b5cf6}
 @media (prefers-reduced-motion:reduce){.treecard .tf,.treecard.loud .treesvg{animation:none}}
 
+
+/* ===== cheerful class management ===== */
+.cheer .thead,.cheer .bhead>div:first-child,.cheer .pagehead{position:relative;padding-top:38px}
+.cheer .thead::before,.cheer .bhead>div:first-child::before,.cheer .pagehead::before{content:"";position:absolute;left:-10px;right:-10px;top:0;height:30px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22120%22%20height%3D%2230%22%20viewBox%3D%220%200%20120%2030%22%3E%3Cpath%20d%3D%22M0%206Q60%2014%20120%206%22%20fill%3D%22none%22%20stroke%3D%22%23e9d5ff%22%20stroke-width%3D%221.4%22/%3E%3Cpath%20d%3D%22M10%207l8%200-4%2013z%22%20fill%3D%22%23f9a8d4%22/%3E%3Cpath%20d%3D%22M30%209l8%200-4%2013z%22%20fill%3D%22%23c4b5fd%22/%3E%3Cpath%20d%3D%22M50%207l8%200-4%2013z%22%20fill%3D%22%23fcd34d%22/%3E%3Cpath%20d%3D%22M70%209l8%200-4%2013z%22%20fill%3D%22%2386efac%22/%3E%3Cpath%20d%3D%22M90%207l8%200-4%2013z%22%20fill%3D%22%2393c5fd%22/%3E%3Cpath%20d%3D%22M110%209l8%200-4%2013z%22%20fill%3D%22%23fdba74%22/%3E%3C/svg%3E") repeat-x 0 0/120px 30px;transform-origin:50% 0;animation:bunt 3.2s ease-in-out infinite alternate;pointer-events:none}
+@keyframes bunt{from{transform:rotate(-.6deg) translateY(0)}to{transform:rotate(.6deg) translateY(2px)}}
+.cheer .thead h1,.cheer .bhead h1,.cheer .pagehead h1{background:linear-gradient(90deg,#f9a8d4,#c4b5fd 35%,#93c5fd 65%,#fde68a);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;background-size:200% 100%;animation:shine 6s ease-in-out infinite alternate}
+@keyframes shine{to{background-position:100% 0}}
+.cheer .thead h1 .hic{-webkit-text-fill-color:initial;background:var(--tc)!important;color:#fff!important;box-shadow:0 8px 22px color-mix(in srgb,var(--tc) 45%,transparent);animation:hicb 2.6s ease-in-out infinite}
+@keyframes hicb{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-3px)}}
+.cheer .back{color:#f0abfc!important}
+/* banner confetti */
+.cmban{overflow:visible}
+.cmban .cf{position:absolute;width:10px;height:10px;border-radius:3px;opacity:.85;animation:cff 4s ease-in-out infinite;pointer-events:none}
+.cmban .f1{left:42%;top:46px;background:#f9a8d4;animation-delay:-.5s}.cmban .f2{left:52%;top:70px;background:#93c5fd;border-radius:50%;animation-delay:-1.4s}
+.cmban .f3{left:60%;top:40px;background:#fde68a;animation-delay:-2.1s;transform:rotate(30deg)}.cmban .f4{left:68%;top:80px;background:#86efac;border-radius:50%;animation-delay:-.9s}
+.cmban .f5{left:76%;top:52px;background:#c4b5fd;animation-delay:-3s}.cmban .f6{left:84%;top:76px;background:#fdba74;border-radius:50%;animation-delay:-2.6s}
+.cmban .f7{left:90%;top:44px;background:#f0abfc;animation-delay:-1.8s;width:8px;height:14px}.cmban .f8{left:47%;top:92px;background:#a5f3fc;animation-delay:-3.4s;width:7px;height:7px}
+@keyframes cff{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(180deg)}}
+/* section headings */
+#v-class .hubh{display:flex;align-items:center;gap:10px;color:#f5f3ff!important}
+#v-class .hubh i{width:14px;height:14px;border-radius:50%;background:#f472b6;box-shadow:18px 0 0 -3px #fde68a,32px 0 0 -4px #93c5fd;margin-right:26px}
+#v-class .hubh.hg1 i{background:#fb923c}#v-class .hubh.hg2 i{background:#facc15}#v-class .hubh.hg3 i{background:#2dd4bf}
+/* stats */
+#v-class .stat{position:relative;overflow:hidden;border:0!important}
+#v-class .stat::after{content:"";position:absolute;right:-24px;bottom:-30px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.45)}
+#v-class .st1{background:linear-gradient(135deg,#ede4ff,#d9c8ff)!important}#v-class .st1 b{color:#7c3aed!important}
+#v-class .st2{background:linear-gradient(135deg,#ffe4f3,#fbc8e4)!important}#v-class .st2 b{color:#db2777!important}
+#v-class .st3{background:linear-gradient(135deg,#fff5cf,#fde68a)!important}#v-class .st3 b{color:#b45309!important}
+#v-class .stat b{animation:statpop .6s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes statpop{from{transform:scale(.4);opacity:0}}
+/* class cards */
+#v-class .hc:not(.add){border-top:8px solid var(--hc)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--hc) 16%,#fff),#fff)!important;transition:transform .2s cubic-bezier(.3,1.6,.5,1),box-shadow .2s}
+#v-class .hc:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:0 14px 30px rgba(0,0,0,.25)}
+#v-class .hc.add{border:2px dashed #f0abfc!important;background:rgba(240,171,252,.08)!important}
+#v-class .hc.add .hcb{color:#f0abfc!important}
+/* tool tiles */
+#v-class .tile{position:relative;overflow:hidden;border:0!important;background:linear-gradient(135deg,color-mix(in srgb,var(--tc) 20%,#fff),#fff 70%)!important;transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s;animation:tileIn .5s cubic-bezier(.3,1.4,.5,1) both}
+#v-class .hubg .tile:nth-child(2){animation-delay:.06s}#v-class .hubg .tile:nth-child(3){animation-delay:.12s}#v-class .hubg .tile:nth-child(4){animation-delay:.18s}
+@keyframes tileIn{from{opacity:0;transform:translateY(14px) scale(.96)}}
+#v-class .tile::after{content:"";position:absolute;right:-18px;top:-18px;width:64px;height:64px;border-radius:50%;background:color-mix(in srgb,var(--tc) 22%,transparent);transition:transform .3s}
+#v-class .tile:hover{transform:translateY(-5px) rotate(-1deg);box-shadow:0 16px 34px color-mix(in srgb,var(--tc) 40%,transparent)}
+#v-class .tile:hover::after{transform:scale(1.6)}
+#v-class .tile .tic{background:var(--tc)!important;color:#fff!important;box-shadow:0 6px 16px color-mix(in srgb,var(--tc) 45%,transparent);transition:transform .3s}
+#v-class .tile:hover .tic{animation:wig .5s ease-in-out}
+@keyframes wig{25%{transform:rotate(-12deg) scale(1.1)}75%{transform:rotate(10deg) scale(1.1)}}
+#v-class .tile b{color:#1d1730}
+/* tool pages: colour strip on cards */
+.cheer .card{box-shadow:inset 0 5px 0 var(--tc),0 10px 30px rgba(0,0,0,.25)!important}
+.cheer .tile,.cheer .stat,.cheer .hc,.cheer .kid,.cheer .qrow{box-shadow:0 8px 22px rgba(0,0,0,.22)!important}
+#v-class .tile:hover{box-shadow:0 16px 34px color-mix(in srgb,var(--tc) 40%,transparent)!important}
+.cheer .atabs button.on,.cheer .go{background:linear-gradient(135deg,var(--tc),color-mix(in srgb,var(--tc) 60%,#f0abfc))!important;border-color:transparent!important}
+@media (prefers-reduced-motion:reduce){.cheer *{animation:none!important}}
 /* noise meter scene */
 .scene{position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(180deg,#a9dcff 0%,#cfe9ff 38%,#efe4ff 75%,#f7f1ff 100%);padding:10px 0 0;transition:background .8s}
 .scene .treesvg{position:relative;z-index:2}
@@ -2080,7 +2132,7 @@ let curTool='';
 function renderHub(){
   $('toolsHub').innerHTML=TOOLMETA.map(([g,list])=>`<h2 class="hubh">${esc(g)}</h2><div class="hubg">${list.map(([id,ic,t,d])=>`<a class="card tile" href="#${id}"><span class="tic">${ico(TICON[id])}</span><span><b>${esc(t)}</b><small>${esc(d)}</small></span></a>`).join('')}</div>`).join('');
 }
-const head=(id,sub,withCls)=>{const m=TMETA[id],hm=TOOLHOME[id]||"class";return `<div class="thead"><a class="back" href="#${hm}">← ${hm==="teacher"?"Tea Space":"Class Management"}</a><h1><span class="hic">${ico(TICON[id])}</span>${esc(m[2])}</h1>${sub?`<p>${sub}</p>`:''}${withCls?'<div class="classbar"></div>':''}</div>`};
+const head=(id,sub,withCls)=>{const m=TMETA[id],hm=TOOLHOME[id]||"class";{const v=document.getElementById('v-tool');if(v){v.style.setProperty('--tc',TCOL[id]||'#8b5cf6');v.classList.toggle('cheer',hm!=='teacher')}}return `<div class="thead"><a class="back" href="#${hm}">← ${hm==="teacher"?"Tea Space":"Class Management"}</a><h1><span class="hic">${ico(TICON[id])}</span>${esc(m[2])}</h1>${sub?`<p>${sub}</p>`:''}${withCls?'<div class="classbar"></div>':''}</div>`};
 const noCls=()=>'<div class="card emptyB"><h2>Create your first class</h2><p class="hint">This tool uses your classes.</p><button class="go" data-new="1" style="margin-top:14px">+ Create class</button></div>';
 const kids=()=>cls()?[...new Set(cls().students)]:[];
 const dayKey=(d=new Date())=>localDate(d);
@@ -2715,9 +2767,10 @@ const CLASSGROUPS=[
   ['Rewards',[['shop','🎁','Sticker Shop','Trade stickers for prizes'],['star','🏆','Star of the Week','Certificates'],['points','⭐','Team Points','Points for teams']]],
   ['Records',[['notes','📝','Student Notes','Notes and birthdays'],['report','📄','Student Report','One page per student'],['progress','📈','Class Progress','Weekly charts']]]
 ];
+const TCOL={"att": "#8b5cf6", "board": "#ec4899", "homework": "#0ea5e9", "wheel": "#f97316", "picker": "#a855f7", "timer": "#10b981", "quiz": "#3b82f6", "noise": "#22c55e", "mood": "#eab308", "shop": "#f43f5e", "star": "#f59e0b", "points": "#d946ef", "notes": "#14b8a6", "report": "#6366f1", "progress": "#fb7185"};
 function renderClassHub(){
   const el=$('classHub');if(!el)return;
-  el.innerHTML=CLASSGROUPS.map(([g,list])=>`<h2 class="hubh">${esc(g)}</h2><div class="hubg">${list.map(([id,ic,t,d])=>`<a class="card tile" href="#${id}"><span class="tic">${ico(TICON[id])}</span><span><b>${esc(t)}</b><small>${esc(d)}</small></span></a>`).join('')}</div>`).join('');
+  el.innerHTML=CLASSGROUPS.map(([g,list],gi)=>`<h2 class="hubh hg${gi}"><i></i>${esc(g)}</h2><div class="hubg">${list.map(([id,ic,t,d])=>`<a class="card tile" href="#${id}" style="--tc:${TCOL[id]||'#8b5cf6'}"><span class="tic">${ico(TICON[id])}</span><span><b>${esc(t)}</b><small>${esc(d)}</small></span></a>`).join('')}</div>`).join('');
 }
 let calY=new Date().getFullYear(),calM=new Date().getMonth(),calSel='';
 const SPECIAL={'01-01':"New Year's Day",'02-01':'Federal Territory Day','03-08':"International Women's Day",'04-22':'Earth Day','04-23':'World Book Day','05-01':'Labour Day','05-16':"Teachers' Day (Hari Guru)",'06-05':'World Environment Day','08-31':'National Day (Hari Merdeka)','09-16':'Malaysia Day','10-05':"World Teachers' Day",'11-20':"World Children's Day",'12-25':'Christmas Day','12-31':"New Year's Eve"};
