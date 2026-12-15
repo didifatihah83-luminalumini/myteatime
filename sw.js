@@ -1,5 +1,5 @@
 /* TeaTime Hub: always try the newest page first, fall back to the saved copy when offline */
-const CACHE = 'teatime-v1';
+const CACHE = 'teatime-v2';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'])).catch(() => {}));
   self.skipWaiting();
